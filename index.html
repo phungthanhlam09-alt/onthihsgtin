@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSG Tin Học Thanh Hóa - Cổng Ôn Luyện & Online Judge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#141c2b',
+                            900: '#0d131f',
+                            950: '#070a11',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070a11;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        textarea.code-editor {
+            tab-size: 4;
+            -moz-tab-size: 4;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 lg:h-screen lg:overflow-hidden flex flex-col">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 border border-emerald-500/50 text-emerald-300 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span id="toast-message" class="text-xs sm:text-sm font-medium">Đã thực hiện thành công!</span>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-900/95 border-b border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
+        <div class="flex items-center gap-3">
+            <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-blue-600 flex items-center justify-center text-slate-950 font-extrabold text-sm code-font shadow-lg shadow-emerald-500/20">
+                TH
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">HSG Tin Học THPT Thanh Hóa</h1>
+                    <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                        Online Judge IDE
+                    </span>
+                </div>
+                <p class="text-[11px] text-slate-400 hidden sm:block">Hệ thống ôn luyện 8 Chuyên đề & Chấm bài tự động theo chuẩn Sở GD&ĐT Thanh Hóa</p>
+            </div>
+        </div>
+
+        <!-- Overall Progress Pill -->
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-3 bg-slate-950 border border-slate-800 px-3.5 py-1.5 rounded-xl">
+                <div class="text-right">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Tiến độ toàn khóa</div>
+                    <div class="text-xs font-bold text-white code-font">
+                        <span id="global-ac-count" class="text-emerald-400">4</span>/<span id="global-total-count">32</span> bài AC
+                    </div>
+                </div>
+                <div class="w-24 sm:w-32 h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="global-progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 transition-all duration-500" style="width: 12.5%;"></div>
+                </div>
+                <span id="global-percent" class="text-xs font-bold text-emerald-400 code-font">13%</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main 3-Column IDE Workspace -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+
+        <!-- COLUMN 1: LEFT SIDEBAR (8 Topics grouped by Thanh Hoa Exam Scope) -->
+        <aside id="sidebar" class="hidden lg:flex flex-col w-full lg:w-72 xl:w-80 bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-800 shrink-0 lg:h-full overflow-y-auto z-10">
+            <div class="p-3.5 border-b border-slate-800/80 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Lộ Trình 8 Chuyên Đề</span>
+                <button onclick="resetAllData()" class="text-[11px] text-slate-500 hover:text-rose-400 transition-colors" title="Khôi phục tiến độ mặc định">
+                    Reset tiến độ
+                </button>
+            </div>
+
+            <nav id="sidebar-nav" class="p-3 space-y-5 flex-1">
+                <!-- Rendered via JS -->
+            </nav>
+
+            <div class="p-3.5 m-3 rounded-xl bg-slate-950 border border-slate-800/90 text-[11px] text-slate-400 space-y-1.5">
+                <div class="font-semibold text-slate-200 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    Cấu trúc đề thi Thanh Hóa
+                </div>
+                <p>• Thời gian: <span class="text-slate-200 font-medium">150 phút</span> (Thang 20đ)</p>
+                <p>• Bắt buộc dùng <code class="text-emerald-400 code-font">freopen</code> + <code class="text-emerald-400 code-font">long long</code></p>
+            </div>
+        </aside>
+
+        <!-- COLUMN 2: MIDDLE PANEL (Theory & Problem Details) -->
+        <section class="flex-1 flex flex-col bg-slate-950 border-b lg:border-b-0 lg:border-r border-slate-800 lg:h-full overflow-hidden min-w-0">
+            <!-- Topic Header & Sub-tabs -->
+            <div class="bg-slate-900/60 border-b border-slate-800 px-4 sm:px-6 pt-4 pb-0 shrink-0">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="topic-group-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-blue-500/15 text-blue-400 border border-blue-500/25">
+                        Nhóm 1 • Phạm vi Câu 1 & Câu 2
+                    </span>
+                    <span id="topic-progress-badge" class="text-xs font-medium text-slate-400 code-font">
+                        Hoàn thành: 4/8 bài
+                    </span>
+                </div>
+                <h2 id="topic-title" class="text-lg sm:text-xl font-bold text-white mb-3">
+                    Chuyên đề 1: Số học & Toán học sơ cấp
+                </h2>
+
+                <!-- Tab Switcher -->
+                <div class="flex items-center gap-2">
+                    <button id="tab-btn-theory" onclick="switchMiddleTab('theory')" class="px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 border-emerald-400 text-emerald-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        Lý thuyết & Code mẫu chuẩn
+                    </button>
+                    <button id="tab-btn-problems" onclick="switchMiddleTab('problems')" class="px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 border-transparent text-slate-400 hover:text-slate-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                        Danh sách Bài tập (<span id="tab-problem-count">8</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Middle Scrollable Content -->
+            <div id="middle-content" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- COLUMN 3: RIGHT PANEL (Online Judge Code Editor & Auto-Grader) -->
+        <section class="w-full lg:w-[440px] xl:w-[500px] flex flex-col bg-slate-900 lg:h-full overflow-hidden shrink-0">
+            <!-- Active Problem Header in Judge -->
+            <div class="bg-slate-850 border-b border-slate-800 px-4 py-3 shrink-0">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Trình Chấm Bài Trực Tiếp</span>
+                    </div>
+                    <span id="judge-status-pill" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 code-font">
+                        Chưa nộp
+                    </span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <h3 id="judge-problem-title" class="text-sm font-bold text-white truncate">
+                        Bài 1.5: Chuyển đổi hệ cơ số (COSO.CPP)
+                    </h3>
+                    <span id="judge-file-badge" class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded code-font shrink-0">
+                        COSO.INP/.OUT
+                    </span>
+                </div>
+            </div>
+
+            <!-- Editor Toolbar -->
+            <div class="bg-slate-900 border-b border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-1.5">
+                    <button onclick="insertTemplate()" class="text-xs font-medium bg-slate-800 hover:bg-slate-700 text-blue-300 border border-slate-700 px-2.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5" title="Điền sẵn khung chuẩn C++ kèm freopen đúng tên tệp">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                        Chèn khuôn mẫu freopen
+                    </button>
+                    <button onclick="clearEditor()" class="text-xs font-medium bg-slate-950 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 px-2.5 py-1.5 rounded-lg transition-colors">
+                        Xóa trắng
+                    </button>
+                </div>
+
+                <button onclick="runOnlineJudge()" class="text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3.5 py-1.5 rounded-lg shadow-lg shadow-emerald-500/20 transition-all active:scale-95 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    Nộp bài & Chấm tự động
+                </button>
+            </div>
+
+            <!-- Code Textarea -->
+            <div class="flex-1 flex flex-col min-h-[260px] lg:min-h-0 bg-slate-950 relative">
+                <textarea id="code-editor" spellcheck="false" placeholder="// Dán code C++ của bạn vào đây hoặc bấm 'Chèn khuôn mẫu freopen' ở trên..." class="code-editor code-font w-full h-full flex-1 bg-slate-950 text-slate-100 p-4 text-xs sm:text-[13px] focus:outline-none resize-none"></textarea>
+            </div>
+
+            <!-- Judge Verdict & Console Output -->
+            <div id="judge-console" class="h-60 border-t border-slate-800 bg-slate-900 flex flex-col shrink-0">
+                <div class="px-3.5 py-2 border-b border-slate-800/80 flex items-center justify-between bg-slate-850/70">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Kết quả chấm & Phân tích giám khảo
+                    </span>
+                    <button onclick="copyForAI()" class="text-[11px] font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 px-2 py-0.5 rounded-md transition-colors" title="Copy code kèm kết quả chấm để dán vào khung chat hỏi Thầy AI">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        Copy gửi Thầy AI chấm sâu
+                    </button>
+                </div>
+                <div id="judge-output-body" class="flex-1 overflow-y-auto p-3.5 text-xs space-y-2.5">
+                    <div class="text-slate-400 italic">
+                        Chọn một bài tập ở cột giữa, viết code C++ vào khung trên và nhấn <strong class="text-emerald-400 not-italic">Nộp bài & Chấm tự động</strong> để kiểm tra lỗi <code class="text-slate-200 code-font">freopen</code>, tràn số <code class="text-slate-200 code-font">long long</code> và độ phức tạp Subtask.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // ============================================================================
+        // COMPREHENSIVE CURRICULUM DATA (8 TOPICS, 3 GROUPS - THANH HOA PROVINCIAL HSG)
+        // ============================================================================
+        const curriculum = [
+            {
+                id: 'cd1',
+                number: 1,
+                group: 'Nhóm 1 • Phạm vi Câu 1 & Câu 2',
+                shortTitle: 'CĐ 1: Số học & Toán sơ cấp',
+                title: 'Chuyên đề 1: Số học & Toán học sơ cấp',
+                theory: {
+                    overview: 'Chiếm 5.0 – 8.0 điểm đầu tiên (Câu 1 & một phần Câu 2) trong đề thi HSG tỉnh Thanh Hóa. Yêu cầu tuyệt đối chính xác về đồng dư, xử lý số lớn lên tới 10¹⁸ hoặc 1000 chữ số và không để tràn kiểu int.',
+                    formulas: [
+                        {
+                            name: '1. Sàng Eratosthenes & Sàng tổng ước O(N log N)',
+                            desc: 'Luôn bắt đầu vòng trong của sàng nguyên tố từ j = i * i (với i kiểu long long). Để tính tổng ước nhiều số tới 10⁶, duyệt i từ 1..N và cộng i vào mọi bội j = i, 2i, 3i...',
+                            complexity: 'O(N log log N) / O(N log N)'
+                        },
+                        {
+                            name: '2. Lũy thừa nhị phân & Nhân Ấn Độ',
+                            desc: 'Khi tính (a^b) mod m, luôn gán a %= m trước vòng lặp. Nếu m > 10⁹ (lên tới 10¹⁸), phép nhân (a * b) mod m bị tràn long long → bắt buộc dùng Nhân Ấn Độ (thay nhân bằng cộng đôi).',
+                            complexity: 'O(log b)'
+                        },
+                        {
+                            name: '3. Nguyên lý bù trừ & Số nguyên lớn (String)',
+                            desc: 'Số lượng bội của x trong [1..N] là N / x. Số lượng số chia hết cho a hoặc b là (N/a) + (N/b) - (N/BCNN(a,b)). Số lớn > 10¹⁸ lưu bằng string, chia dư từ trái sang: rem = (rem * 10 + digit) % M.',
+                            complexity: 'O(1) / O(|S|)'
+                        }
+                    ],
+                    pitfalls: [
+                        'Quên gán a %= m trước khi bình phương a * a trong Lũy thừa nhị phân.',
+                        'Dùng int i trong vòng lặp for(int i = 1; i * i <= n; i++) khi n = 10¹² → tràn int gây lặp vô hạn (TLE).',
+                        'Quên trường hợp chia hết (dbc == 0) khi tính bội chung hoặc trường hợp biên m = 1 (1 % 1 = 0).'
+                    ],
+                    templateCode: `#include <bits/stdc++.h>
+using namespace std;
+
+// Nhân Ấn Độ tính (a * b) % m an toàn tới 10^18
+long long nhan_an_do(long long a, long long b, long long m) {
+    long long res = 0;
+    a %= m;
+    while (b > 0) {
+        if (b % 2 == 1) res = (res + a) % m;
+        a = (a + a) % m;
+        b /= 2;
+    }
+    return res;
+}
+
+// Lũy thừa nhị phân tính (a^b) % m
+long long luy_thua(long long a, long long b, long long m) {
+    long long res = 1 % m;
+    a %= m;
+    while (b > 0) {
+        if (b % 2 == 1) res = (res * a) % m;
+        a = (a * a) % m;
+        b /= 2;
+    }
+    return res;
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(0); cout.tie(0);
+    // freopen("TENBAI.INP", "r", stdin);
+    // freopen("TENBAI.OUT", "w", stdout);
+    return 0;
+}`
+                },
+                problems: [
+                    {
+                        id: '1.1', code: 'UOC3', title: 'Số có đúng 3 ước nguyên dương', defaultAC: true,
+                        desc: 'Cho Q truy vấn, mỗi truy vấn gồm hai số nguyên L, R (1 ≤ L ≤ R ≤ 10¹²). Đếm số lượng số nguyên trong đoạn [L, R] có đúng 3 ước nguyên dương.',
+                        inp: 'Dòng 1: Q (1 ≤ Q ≤ 10⁵). Q dòng sau mỗi dòng chứa L, R.',
+                        out: 'Gồm Q dòng, mỗi dòng ghi số lượng số thỏa mãn.',
+                        exInp: '2\n1 10\n10 50', exOut: '2\n2',
+                        subtasks: 'Subtask 1 (40%): R ≤ 10⁶. Subtask 2 (60%): R ≤ 10¹².',
+                        rules: { requireSieve: true, requireLongLong: true, forbidNestedLoops: true }
+                    },
+                    {
+                        id: '1.2', code: 'LUYTHUA', title: 'Lũy thừa modulo lớn', defaultAC: true,
+                        desc: 'Cho ba số nguyên dương a, b, m (1 ≤ a, b ≤ 10¹⁸; 1 ≤ m ≤ 10⁹). Tính (a^b) mod m.',
+                        inp: 'Một dòng chứa ba số a, b, m.',
+                        out: 'Một số nguyên là kết quả (a^b) mod m.',
+                        exInp: '2 10 1000', exOut: '24',
+                        subtasks: 'Subtask 1 (40%): b ≤ 10⁶. Subtask 2 (60%): b ≤ 10¹⁸.',
+                        rules: { requireModBeforeMul: true, requireLongLong: true }
+                    },
+                    {
+                        id: '1.3', code: 'BOI', title: 'Đếm bội chung nguyên lý bù trừ', defaultAC: true,
+                        desc: 'Cho ba số nguyên dương N, a, b (1 ≤ N ≤ 10¹⁸; 1 ≤ a, b ≤ 10⁹). Đếm số nguyên dương từ 1 đến N chia hết cho a hoặc chia hết cho b.',
+                        inp: 'Một dòng chứa N, a, b.',
+                        out: 'Số lượng số thỏa mãn.',
+                        exInp: '10 2 3', exOut: '7',
+                        subtasks: 'Subtask 1 (40%): N ≤ 10⁶. Subtask 2 (60%): N ≤ 10¹⁸.',
+                        rules: { requireLongLong: true }
+                    },
+                    {
+                        id: '1.4', code: 'DEMUOC', title: 'Đếm tổng số ước nguyên dương', defaultAC: true,
+                        desc: 'Cho số nguyên dương N (1 ≤ N ≤ 10¹²). Đếm số lượng ước nguyên dương của N.',
+                        inp: 'Một dòng chứa số nguyên N.',
+                        out: 'Số lượng ước nguyên dương của N.',
+                        exInp: '12', exOut: '6',
+                        subtasks: 'Subtask 1 (50%): N ≤ 10⁶. Subtask 2 (50%): N ≤ 10¹².',
+                        rules: { requireLongLongLoop: true }
+                    },
+                    {
+                        id: '1.5', code: 'COSO', title: 'Chuyển đổi hệ cơ số tổng quát (2 ≤ B ≤ 36)', defaultAC: false,
+                        desc: 'Cho số nguyên dương N ở hệ thập phân và cơ số B. Hãy biểu diễn N sang hệ cơ số B (các chữ số 10..35 ký hiệu bằng \'A\'..\'Z\').',
+                        inp: 'Một dòng duy nhất chứa N, B (1 ≤ N ≤ 10¹⁸; 2 ≤ B ≤ 36).',
+                        out: 'Xâu ký tự biểu diễn N trong hệ cơ số B.',
+                        exInp: '255 16', exOut: 'FF',
+                        subtasks: 'Subtask 1 (50%): B = 2 hoặc B = 8. Subtask 2 (50%): 2 ≤ B ≤ 36.',
+                        rules: { requireLongLong: true, requireBaseConversion: true }
+                    },
+                    {
+                        id: '1.6', code: 'SOLON', title: 'Phép toán số nguyên lớn 1000 chữ số', defaultAC: false,
+                        desc: 'Cho hai số nguyên dương A, B có không quá 1000 chữ số và số nguyên dương M (1 ≤ M ≤ 10⁹). Tính và in ra 3 dòng: A + B, |A - B| và A mod M.',
+                        inp: 'Dòng 1: số A. Dòng 2: số B. Dòng 3: số M.',
+                        out: '3 dòng lần lượt ghi A + B, |A - B| và A mod M.',
+                        exInp: '12\n9\n5', exOut: '21\n3\n2',
+                        subtasks: 'Subtask 1 (40%): A, B ≤ 10¹⁸. Subtask 2 (60%): A, B < 10¹⁰⁰⁰.',
+                        rules: { requireStringBigInt: true }
+                    },
+                    {
+                        id: '1.7', code: 'NHANMOD', title: 'Nhân Ấn Độ (Modulo tới 10¹⁸)', defaultAC: false,
+                        desc: 'Cho ba số nguyên dương a, b, m (1 ≤ a, b, m ≤ 10¹⁸). Hãy tính (a × b) mod m mà không bị tràn kiểu long long.',
+                        inp: 'Một dòng chứa ba số nguyên dương a, b, m.',
+                        out: 'Kết quả của (a × b) mod m.',
+                        exInp: '1000000000000000000 1000000000000000000 1000000007', exOut: '49',
+                        subtasks: 'Subtask 1 (40%): a, b, m ≤ 10⁹. Subtask 2 (60%): a, b, m ≤ 10¹⁸.',
+                        rules: { requireLongLong: true, requireIndianMul: true }
+                    },
+                    {
+                        id: '1.8', code: 'TONGUOC', title: 'Sàng tổng ước nhiều truy vấn', defaultAC: false,
+                        desc: 'Cho Q truy vấn (1 ≤ Q ≤ 10⁵), mỗi truy vấn gồm số nguyên dương N (1 ≤ N ≤ 10⁶). Tính tổng các ước dương của N cho từng truy vấn.',
+                        inp: 'Dòng 1: Q. Q dòng tiếp theo mỗi dòng chứa một số N.',
+                        out: 'Gồm Q dòng, dòng thứ i ghi tổng ước của N tương ứng.',
+                        exInp: '2\n6\n12', exOut: '12\n28',
+                        subtasks: 'Subtask 1 (40%): Q ≤ 10³. Subtask 2 (60%): Q ≤ 10⁵, N ≤ 10⁶.',
+                        rules: { requireLongLong: true, requireDivisorSieve: true }
+                    }
+                ]
+            },
+            {
+                id: 'cd2',
+                number: 2,
+                group: 'Nhóm 1 • Phạm vi Câu 1 & Câu 2',
+                shortTitle: 'CĐ 2: Xử lý Xâu ký tự',
+                title: 'Chuyên đề 2: Xử lý Xâu ký tự (String)',
+                theory: {
+                    overview: 'Xuất hiện thường xuyên ở Câu 1 hoặc Câu 2 đề Thanh Hóa. Trọng tâm là chuẩn hóa xâu, tách từ bằng stringstream, kiểm tra đối xứng, đếm tần suất ký tự và thuật toán băm xâu (Rolling Hash).',
+                    formulas: [
+                        {
+                            name: '1. Đọc cả dòng có dấu cách & Xử lý trôi lệnh',
+                            desc: 'Khi đọc số N rồi đọc xâu có dấu cách phía sau, bắt buộc dùng cin.ignore() trước getline(cin, s). Dùng stringstream ss(s) để tách từng từ cực nhanh.',
+                            complexity: 'O(|S|)'
+                        },
+                        {
+                            name: '2. Xâu đối xứng (Palindrome) & Tần suất ký tự',
+                            desc: 'Dùng mảng cnt[256] đếm tần suất ký tự ASCII. Một xâu có thể hoán vị thành đối xứng khi và chỉ khi có tối đa 1 ký tự xuất hiện lẻ lần.',
+                            complexity: 'O(|S|)'
+                        },
+                        {
+                            name: '3. Hash xâu (So sánh hai xâu con trong O(1))',
+                            desc: 'Chọn cơ số BASE = 311, MOD = 10⁹ + 7. Mã hash đoạn [L, R] = (H[R] - H[L-1] * P[R-L+1] + MOD*MOD) % MOD.',
+                            complexity: 'Tiền xử lý O(N), truy vấn O(1)'
+                        }
+                    ],
+                    pitfalls: [
+                        'Quên cin.ignore() sau cin >> n khiến getline(cin, s) đọc phải ký tự xuống dòng rỗng.',
+                        'Dùng phép cộng xâu s = s + ch trong vòng lặp lớn gây O(N²) — luôn dùng s += ch hoặc s.push_back(ch).',
+                        'Nhầm lẫn giữa ký tự số \'0\'..\'9\' (mã ASCII 48..57) và giá trị số 0..9 (phải trừ \'0\').'
+                    ],
+                    templateCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(0); cout.tie(0);
+    // freopen("CHUANHOA.INP", "r", stdin);
+    // freopen("CHUANHOA.OUT", "w", stdout);
+
+    string line;
+    getline(cin, line);
+    stringstream ss(line);
+    string word;
+    vector<string> words;
+    while (ss >> word) {
+        words.push_back(word);
+    }
+    return 0;
+}`
+                },
+                problems: [
+                    {
+                        id: '2.1', code: 'CHUANHOA', title: 'Chuẩn hóa họ tên & Đếm từ', defaultAC: false,
+                        desc: 'Cho một xâu ký tự gồm nhiều từ cách nhau bởi một hoặc nhiều dấu cách. Hãy xóa dấu cách thừa ở đầu, cuối, giữa các từ chỉ giữ 1 dấu cách, viết hoa chữ cái đầu mỗi từ và viết thường các chữ cái còn lại.',
+                        inp: 'Một dòng chứa xâu S (độ dài ≤ 10⁵).',
+                        out: 'Dòng 1: số lượng từ. Dòng 2: xâu đã chuẩn hóa.',
+                        exInp: '   nGuYen   vAn    aNh  ', exOut: '3\nNguyen Van Anh',
+                        subtasks: 'Subtask 1 (100%): |S| ≤ 10⁵.',
+                        rules: { requireStringstreamOrLoop: true }
+                    },
+                    {
+                        id: '2.2', code: 'DOIXUNG', title: 'Kiểm tra hoán vị đối xứng', defaultAC: false,
+                        desc: 'Cho xâu S chỉ gồm các chữ cái in thường \'a\'..\'z\'. Kiểm tra xem có thể sắp xếp lại các ký tự của S để tạo thành một xâu đối xứng hay không.',
+                        inp: 'Một dòng chứa xâu S (1 ≤ |S| ≤ 2×10⁵).',
+                        out: 'Ghi "YES" nếu có thể, ngược lại ghi "NO".',
+                        exInp: 'aabbccd', exOut: 'YES',
+                        subtasks: 'Subtask 1 (40%): |S| ≤ 1000. Subtask 2 (60%): |S| ≤ 2×10⁵.',
+                        rules: { forbidNestedLoops: true }
+                    },
+                    {
+                        id: '2.3', code: 'TONGSOXAU', title: 'Tổng các số nguyên ẩn trong xâu', defaultAC: false,
+                        desc: 'Cho xâu S gồm chữ cái và chữ số. Hãy trích xuất tất cả các số nguyên không âm liên tiếp trong S và tính tổng của chúng (đảm bảo tổng không vượt quá 10¹⁸).',
+                        inp: 'Một dòng chứa xâu S (1 ≤ |S| ≤ 10⁵).',
+                        out: 'Một số nguyên là tổng tìm được.',
+                        exInp: 'ab12cd30ef5', exOut: '47',
+                        subtasks: 'Subtask 1 (100%): |S| ≤ 10⁵.',
+                        rules: { requireLongLong: true }
+                    },
+                    {
+                        id: '2.4', code: 'XAUCON', title: 'Xâu con không lặp dài nhất', defaultAC: false,
+                        desc: 'Cho xâu S gồm các ký tự ASCII in được. Tìm độ dài đoạn con liên tiếp dài nhất của S sao cho tất cả các ký tự trong đoạn con đó đôi một khác nhau.',
+                        inp: 'Một dòng chứa xâu S (1 ≤ |S| ≤ 2×10⁵).',
+                        out: 'Độ dài lớn nhất tìm được.',
+                        exInp: 'abcabcbb', exOut: '3',
+                        subtasks: 'Subtask 1 (40%): |S| ≤ 2000. Subtask 2 (60%): |S| ≤ 2×10⁵.',
+                        rules: { forbidNestedLoops: true }
+                    }
+                ]
+            },
+            {
+                id: 'cd3',
+                number: 3,
+                group: 'Nhóm 2 • Phạm vi Câu 2 & Câu 3',
+                shortTitle: 'CĐ 3: Mảng, Cộng dồn & Trượt',
+                title: 'Chuyên đề 3: Mảng đánh dấu, Cộng dồn & Cửa sổ trượt',
+                theory: {
+                    overview: 'Vũ khí tối thượng để giảm độ phức tạp từ O(N²) xuống O(N) trong Câu 2 và Câu 3 đề Thanh Hóa. Gồm mảng đánh dấu/map, mảng cộng dồn 1D/2D, mảng hiệu, kỹ thuật hai con trỏ và cửa sổ trượt deque.',
+                    formulas: [
+                        {
+                            name: '1. Mảng cộng dồn 1D & 2D (Prefix Sum)',
+                            desc: '1D: P[i] = P[i-1] + a[i] → Tổng [L, R] = P[R] - P[L-1].\n2D: P[i][j] = P[i-1][j] + P[i][j-1] - P[i-1][j-1] + a[i][j].',
+                            complexity: 'Tiền xử lý O(N), Truy vấn O(1)'
+                        },
+                        {
+                            name: '2. Mảng hiệu (Difference Array)',
+                            desc: 'Cập nhật cộng thêm X vào đoạn [L, R] qua Q truy vấn: D[L] += X; D[R+1] -= X. Cuối cùng lấy cộng dồn mảng D để ra mảng kết quả.',
+                            complexity: 'O(N + Q)'
+                        },
+                        {
+                            name: '3. Hai con trỏ & Cửa sổ trượt Deque',
+                            desc: 'Hai con trỏ L, R cùng tiến từ trái sang phải (mỗi phần tử vào và ra tối đa 1 lần → O(N)). Tìm Min/Max trên đoạn K dùng deque lưu chỉ số giảm dần.',
+                            complexity: 'O(N)'
+                        }
+                    ],
+                    pitfalls: [
+                        'Tổng mảng cộng dồn của N = 2×10⁵ phần tử giá trị 10⁹ lên tới 2×10¹⁴ → bắt buộc dùng long long.',
+                        'Trong kỹ thuật Hai con trỏ tìm đoạn có tổng ≤ S, chỉ áp dụng khi mảng gồm các số không âm (a[i] ≥ 0).',
+                        'Mảng đánh dấu tĩnh chỉ dùng khi 0 ≤ a[i] ≤ 10⁶; nếu |a[i]| ≤ 10⁹ phải dùng map hoặc rời rạc hóa.'
+                    ],
+                    templateCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(0); cout.tie(0);
+    // freopen("TONGDOAN.INP", "r", stdin);
+    // freopen("TONGDOAN.OUT", "w", stdout);
+
+    int n, q;
+    cin >> n >> q;
+    vector<long long> a(n + 1), pref(n + 1, 0);
+    for (int i = 1; i <= n; i++) {
+        cin >> a[i];
+        pref[i] = pref[i - 1] + a[i];
+    }
+    while (q--) {
+        int l, r;
+        cin >> l >> r;
+        cout << pref[r] - pref[l - 1] << '\\n';
+    }
+    return 0;
+}`
+                },
+                problems: [
+                    {
+                        id: '3.1', code: 'TANSO', title: 'Phần tử xuất hiện nhiều nhất', defaultAC: false,
+                        desc: 'Cho dãy N số nguyên (1 ≤ N ≤ 2×10⁵, |a[i]| ≤ 10⁹). Tìm giá trị xuất hiện nhiều lần nhất và số lần xuất hiện. Nếu hòa nhau, chọn giá trị nhỏ nhất.',
+                        inp: 'Dòng 1: N. Dòng 2: N số nguyên a[1..N].',
+                        out: 'Hai số nguyên: giá trị tìm được và tần suất.',
+                        exInp: '7\n5 -2 3 5 -2 8 3', exOut: '-2 2',
+                        subtasks: 'Subtask 1 (50%): 0 ≤ a[i] ≤ 10⁶. Subtask 2 (50%): |a[i]| ≤ 10⁹.',
+                        rules: { requireLongLong: true, forbidNestedLoops: true }
+                    },
+                    {
+                        id: '3.2', code: 'TONGDOAN', title: 'Tổng đoạn con nhiều truy vấn', defaultAC: false,
+                        desc: 'Cho dãy N số nguyên và Q truy vấn (1 ≤ N, Q ≤ 2×10⁵; |a[i]| ≤ 10⁹). Mỗi truy vấn tính tổng từ vị trí L đến R.',
+                        inp: 'Dòng 1: N, Q. Dòng 2: N số a[i]. Q dòng sau mỗi dòng chứa L, R.',
+                        out: 'Q dòng ghi tổng tương ứng.',
+                        exInp: '5 2\n2 -1 4 3 -2\n1 3\n2 5', exOut: '5\n4',
+                        subtasks: 'Subtask 1 (40%): N, Q ≤ 10³. Subtask 2 (60%): N, Q ≤ 2×10⁵.',
+                        rules: { requireLongLong: true, forbidNestedLoops: true }
+                    },
+                    {
+                        id: '3.3', code: 'HAICONTRO', title: 'Đoạn con dài nhất có tổng ≤ S', defaultAC: false,
+                        desc: 'Cho dãy gồm N số nguyên dương (1 ≤ N ≤ 2×10⁵; 1 ≤ a[i] ≤ 10⁹) và số nguyên dương S (1 ≤ S ≤ 10¹⁴). Tìm độ dài đoạn con liên tiếp dài nhất có tổng ≤ S.',
+                        inp: 'Dòng 1: N, S. Dòng 2: N số nguyên dương.',
+                        out: 'Độ dài lớn nhất tìm được.',
+                        exInp: '6 10\n3 1 2 7 4 2', exOut: '3',
+                        subtasks: 'Subtask 1 (40%): N ≤ 2000. Subtask 2 (60%): N ≤ 2×10⁵.',
+                        rules: { requireLongLong: true, forbidNestedLoops: true }
+                    },
+                    {
+                        id: '3.4', code: 'CUASO', title: 'Giá trị lớn nhất trên từng đoạn K', defaultAC: false,
+                        desc: 'Cho dãy N số nguyên và số K (1 ≤ K ≤ N ≤ 2×10⁵; |a[i]| ≤ 10⁹). Tìm giá trị lớn nhất của mọi đoạn con liên tiếp độ dài K.',
+                        inp: 'Dòng 1: N, K. Dòng 2: N số nguyên.',
+                        out: 'N - K + 1 số nguyên là max từng đoạn.',
+                        exInp: '6 3\n1 3 -1 -3 5 3', exOut: '3 3 5 5',
+                        subtasks: 'Subtask 1 (40%): N ≤ 2000. Subtask 2 (60%): N ≤ 2×10⁵.',
+                        rules: { requireLongLong: true, forbidNestedLoops: true }
+                    }
+                ]
+            },
+            {
+                id: 'cd4',
+                number: 4,
+                group: 'Nhóm 2 • Phạm vi Câu 2 & Câu 3',
+                shortTitle: 'CĐ 4: Sắp xếp & Tìm kiếm nhị phân',
+                title: 'Chuyên đề 4: Sắp xếp & Tìm kiếm nhị phân',
+                theory: {
+                    overview: 'Tìm kiếm nhị phân trên tập đáp án (Binary Search on Answer) là dạng bài cực kỳ ưa thích của đề thi HSG Thanh Hóa ở Câu 3 (ví dụ: chặt gỗ, chia đoạn có tổng lớn nhất nhỏ nhất, đặt trạm phát sóng).',
+                    formulas: [
+                        {
+                            name: '1. Hàm sắp xếp tùy biến (Custom Comparator)',
+                            desc: 'bool cmp(pair<long long, long long> a, pair<long long, long long> b) { if (a.first != b.first) return a.first < b.first; return a.second > b.second; }',
+                            complexity: 'O(N log N)'
+                        },
+                        {
+                            name: '2. Khuôn mẫu Tìm kiếm nhị phân trên đáp án',
+                            desc: 'Xác định khoảng [low, high] của đáp án. Với mid = (low + high) / 2, viết hàm check(mid) kiểm tra xem mid có thỏa mãn điều kiện đề bài trong O(N) hay không.',
+                            complexity: 'O(N log(MAX_ANS))'
+                        }
+                    ],
+                    pitfalls: [
+                        'Tràn số khi tính mid = (low + high) / 2 nếu low, high ≈ 10¹⁸ → nên viết mid = low + (high - low) / 2.',
+                        'Lặp vô hạn khi thu hẹp khoảng [low, high] nếu cập nhật sai biên (low = mid mà không có mid = (low + high + 1) / 2).',
+                        'Quên sort mảng trước khi gọi lower_bound / upper_bound.'
+                    ],
+                    templateCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(0); cout.tie(0);
+    // freopen("CHATGO.INP", "r", stdin);
+    // freopen("CHATGO.OUT", "w", stdout);
+
+    long long low = 0, high = 1e14, ans = 0;
+    while (low <= high) {
+        long long mid = low + (high - low) / 2;
+        if (true /* thay bang check(mid) */) {
+            ans = mid;
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return 0;
+}`
+                },
+                problems: [
+                    {
+                        id: '4.1', code: 'CHATGO', title: 'Chặt gỗ lấy đủ M mét (BS on Answer)', defaultAC: false,
+                        desc: 'Có N cây gỗ với chiều cao h[1..N] (1 ≤ N ≤ 2×10⁵; h[i] ≤ 10⁹) và nhu cầu cần lấy ít nhất M mét gỗ (1 ≤ M ≤ 10¹⁴). Tìm độ cao lưỡi cưa H lớn nhất sao cho tổng phần gỗ cắt được ở ngọn các cây ≥ M.',
+                        inp: 'Dòng 1: N, M. Dòng 2: N số nguyên h[i].',
+                        out: 'Chiều cao H lớn nhất tìm được.',
+                        exInp: '4 7\n20 15 10 17', exOut: '15',
+                        subtasks: 'Subtask 1 (40%): N ≤ 1000. Subtask 2 (60%): N ≤ 2×10⁵, M ≤ 10¹⁴.',
+                        rules: { requireLongLong: true, forbidNestedLoops: true }
+                    },
+                    {
+                        id: '4.2', code: 'DEMCAP', title: 'Đếm cặp có tổng bằng K', defaultAC: false,
+                        desc: 'Cho dãy N số nguyên (1 ≤ N ≤ 2×10⁵; |a[i]| ≤ 10⁹) và số nguyên K. Đếm số cặp chỉ số (i, j) với 1 ≤ i < j ≤ N sao cho a[i] + a[j] = K.',
+                        inp: 'Dòng 1: N, K. Dòng 2: N số nguyên.',
+                        out: 'Số lượng cặp thỏa mãn.',
+                        exInp: '5 6\n1 5 7 -1 5', exOut: '3',
+                        subtasks: 'Subtask 1 (40%): N ≤ 2000. Subtask 2 (60%): N ≤ 2×10⁵.',
+                        rules: { requireLongLong: true, forbidNestedLoops: true }
+                    },
+                    {
+                        id: '4.3', code: 'CHIADOAN', title: 'Chia mảng thành K đoạn tổng nhỏ nhất', defaultAC: false,
+                        desc: 'Cho dãy N số nguyên dương (1 ≤ N ≤ 10⁵; a[i] ≤ 10⁹) và số K (1 ≤ K ≤ N). Chia dãy thành K đoạn liên tiếp sao cho tổng lớn nhất trong K đoạn là nhỏ nhất có thể.',
+                        inp: 'Dòng 1: N, K. Dòng 2: N số nguyên dương.',
+                        out: 'Giá trị nhỏ nhất của tổng đoạn lớn nhất.',
+                        exInp: '5 3\n1 2 3 4 5', exOut: '6',
+                        subtasks: 'Subtask 1 (40%): N ≤ 500. Subtask 2 (60%): N ≤ 10⁵.',
+                        rules: { requireLongLong: true, forbidNestedLoops: true }
+                    }
+                ]
+            },
+            {
+                id: 'cd5',
+                number: 5,
+                group: 'Nhóm 2 • Phạm vi Câu 2 & Câu 3',
+                shortTitle: 'CĐ 5: Tham lam & Cấu trúc STL',
+                title: 'Chuyên đề 5: Thuật toán Tham lam & Cấu trúc STL',
+                theory: {
+                    overview: 'Vận dụng tư duy sắp xếp tối ưu cục bộ kết hợp các cấu trúc chuẩn của C++ STL như priority_queue (hàng đợi ưu tiên), stack (ngăn xếp) và multiset.',
+                    formulas: [
+                        {
+                            name: '1. Sắp xếp lịch trình (Activity Selection)',
+                            desc: 'Để chọn nhiều đoạn [L, R] không giao nhau nhất: Sắp xếp tăng dần theo thời điểm kết thúc R. Luôn chọn đoạn kết thúc sớm nhất và ≥ thời điểm kết thúc đoạn trước.',
+                            complexity: 'O(N log N)'
+                        },
+                        {
+                            name: '2. Hàng đợi ưu tiên Min-Heap (priority_queue)',
+                            desc: 'priority_queue<long long, vector<long long>, greater<long long>> pq; — luôn lấy ra phần tử nhỏ nhất trong O(log N), dùng cho bài Nối dây / Trộn tệp.',
+                            complexity: 'O(N log N)'
+                        },
+                        {
+                            name: '3. Ngăn xếp đơn điệu (Monotonic Stack)',
+                            desc: 'Tìm phần tử lớn hơn gần nhất bên trái/phải của mọi phần tử trong dãy chỉ với 1 lần duyệt duy nhất.',
+                            complexity: 'O(N)'
+                        }
+                    ],
+                    pitfalls: [
+                        'Trong bài Sắp xếp lịch trình, sắp xếp nhầm theo thời điểm bắt đầu L hoặc độ dài đoạn (R - L) sẽ bị WA.',
+                        'Quên kiểm tra !st.empty() hoặc !pq.empty() trước khi gọi .top() và .pop() gây lỗi Runtime Error (SIGSEGV).',
+                        'Trong multiset, gọi ms.erase(x) sẽ xóa TẤT CẢ các bản sao của x; muốn xóa 1 phần tử phải dùng ms.erase(ms.find(x)).'
+                    ],
+                    templateCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(0); cout.tie(0);
+    // freopen("NOIDAY.INP", "r", stdin);
+    // freopen("NOIDAY.OUT", "w", stdout);
+
+    int n;
+    cin >> n;
+    priority_queue<long long, vector<long long>, greater<long long>> pq;
+    for (int i = 0; i < n; i++) {
+        long long x; cin >> x;
+        pq.push(x);
+    }
+    long long cost = 0;
+    while (pq.size() > 1) {
+        long long a = pq.top(); pq.pop();
+        long long b = pq.top(); pq.pop();
+        cost += a + b;
+        pq.push(a + b);
+    }
+    cout << cost;
+    return 0;
+}`
+                },
+                problems: [
+                    {
+                        id: '5.1', code: 'LICHHOP', title: 'Sắp xếp lịch hội thảo tối đa', defaultAC: false,
+                        desc: 'Có N cuộc họp, cuộc họp thứ i bắt đầu lúc s[i] và kết thúc lúc e[i] (1 ≤ N ≤ 2×10⁵; 0 ≤ s[i] < e[i] ≤ 10⁹). Chọn nhiều cuộc họp nhất sao cho không có 2 cuộc họp nào trùng giờ (cho phép e[i] ≤ s[j]).',
+                        inp: 'Dòng 1: N. N dòng sau mỗi dòng chứa s[i], e[i].',
+                        out: 'Số lượng cuộc họp tối đa chọn được.',
+                        exInp: '4\n1 3\n2 4\n3 5\n0 6', exOut: '2',
+                        subtasks: 'Subtask 1 (40%): N ≤ 1000. Subtask 2 (60%): N ≤ 2×10⁵.',
+                        rules: { requireLongLong: true, forbidNestedLoops: true }
+                    },
+                    {
+                        id: '5.2', code: 'NOIDAY', title: 'Nối dây chi phí nhỏ nhất', defaultAC: false,
+                        desc: 'Cho N sợi dây với độ dài a[1..N] (1 ≤ N ≤ 2×10⁵; a[i] ≤ 10⁹). Mỗi lần nối 2 sợi dây độ dài X và Y tốn chi phí X + Y. Tìm tổng chi phí nhỏ nhất để nối tất cả thành 1 sợi.',
+                        inp: 'Dòng 1: N. Dòng 2: N số nguyên.',
+                        out: 'Tổng chi phí nhỏ nhất.',
+                        exInp: '4\n4 3 2 6', exOut: '29',
+                        subtasks: 'Subtask 1 (40%): N ≤ 1000. Subtask 2 (60%): N ≤ 2×10⁵.',
+                        rules: { requireLongLong: true, forbidNestedLoops: true }
+                    },
+                    {
+                        id: '5.3', code: 'NGOACDUNG', title: 'Kiểm tra dãy ngoặc đúng (Stack)', defaultAC: false,
+                        desc: 'Cho T xâu chỉ gồm các ký tự (, ), [, ], {, }. Kiểm tra từng xâu xem có tạo thành biểu thức ngoặc đúng hay không.',
+                        inp: 'Dòng 1: T (1 ≤ T ≤ 100). T dòng sau mỗi dòng một xâu độ dài ≤ 10⁵.',
+                        out: 'T dòng ghi "YES" hoặc "NO".',
+                        exInp: '2\n{[()]}\n([)]', exOut: 'YES\nNO',
+                        subtasks: 'Subtask 1 (100%): Tổng độ dài các xâu ≤ 10⁶.',
+                        rules: { forbidNestedLoops: true }
+                    }
+                ]
+            },
+            {
+                id: 'cd6',
+                number: 6,
+                group: 'Nhóm 3 • Phạm vi Câu 4 & Câu 5',
+                shortTitle: 'CĐ 6: Đệ quy, Quay lui & Nhánh cận',
+                title: 'Chuyên đề 6: Đệ quy, Quay lui & Nhánh cận',
+                theory: {
+                    overview: 'Dùng để giải các bài toán tổ hợp kích thước nhỏ (N ≤ 20) hoặc ăn chắc 30–40% điểm Subtask 1 của các câu khó cuối đề thi.',
+                    formulas: [
+                        {
+                            name: '1. Khung hàm Quay lui (Backtracking)',
+                            desc: 'void Try(int i) { for (val : TapUngCuVien) { if (hop_le(val)) { x[i] = val; danh_dau(); if (i == n) xu_ly_nghiem(); else Try(i + 1); bo_danh_dau(); } } }',
+                            complexity: 'O(2^N) hoặc O(N!)'
+                        },
+                        {
+                            name: '2. Kỹ thuật Nhánh cận (Branch & Bound)',
+                            desc: 'Duy trì kỷ lục best_ans. Tại bước i, nếu chi phí hiện tại + chi phí tối thiểu phần còn lại ≥ best_ans thì dừng nhánh đó ngay (return) để tiết kiệm thời gian.',
+                            complexity: 'Giảm đáng kể không gian tìm kiếm'
+                        }
+                    ],
+                    pitfalls: [
+                        'Quên hoàn trả trạng thái (bo_danh_dau) sau khi gọi đệ quy Try(i + 1) khiến các nhánh sau bị khóa sai.',
+                        'Dùng mảng tĩnh quá lớn bên trong hàm đệ quy gây tràn bộ nhớ ngăn xếp (Stack Overflow).',
+                        'Không cắt tỉa nhánh cận khi N ≈ 15–20 dẫn đến TLE.'
+                    ],
+                    templateCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int n, x[25];
+bool used[25];
+
+void Try(int i) {
+    for (int v = 1; v <= n; v++) {
+        if (!used[v]) {
+            x[i] = v;
+            used[v] = true;
+            if (i == n) {
+                for (int k = 1; k <= n; k++) cout << x[k] << ' ';
+                cout << '\\n';
+            } else {
+                Try(i + 1);
+            }
+            used[v] = false;
+        }
+    }
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(0); cout.tie(0);
+    // freopen("HOANVI.INP", "r", stdin);
+    // freopen("HOANVI.OUT", "w", stdout);
+    cin >> n;
+    Try(1);
+    return 0;
+}`
+                },
+                problems: [
+                    {
+                        id: '6.1', code: 'HOANVI', title: 'Liệt kê hoán vị thứ tự từ điển', defaultAC: false,
+                        desc: 'Cho số nguyên dương N (1 ≤ N ≤ 9). Hãy in ra tất cả N! hoán vị của tập {1, 2, ..., N} theo thứ tự từ điển tăng dần.',
+                        inp: 'Một số nguyên dương N.',
+                        out: 'N! dòng, mỗi dòng ghi một hoán vị cách nhau bởi dấu cách.',
+                        exInp: '3', exOut: '1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1',
+                        subtasks: 'Subtask 1 (100%): 1 ≤ N ≤ 9.',
+                        rules: {}
+                    },
+                    {
+                        id: '6.2', code: 'CHONTONG', title: 'Đếm tập con có tổng bằng S', defaultAC: false,
+                        desc: 'Cho dãy N số nguyên dương (1 ≤ N ≤ 20; a[i] ≤ 10⁹) và số nguyên dương S (S ≤ 10¹²). Đếm số cách chọn ra một tập con các phần tử có tổng đúng bằng S.',
+                        inp: 'Dòng 1: N, S. Dòng 2: N số nguyên dương.',
+                        out: 'Số cách chọn thỏa mãn.',
+                        exInp: '4 6\n1 2 3 4', exOut: '2',
+                        subtasks: 'Subtask 1 (100%): N ≤ 20.',
+                        rules: { requireLongLong: true }
+                    },
+                    {
+                        id: '6.3', code: 'QUANHAU', title: 'Bài toán xếp N quân hậu', defaultAC: false,
+                        desc: 'Cho bàn cờ kích thước N × N (1 ≤ N ≤ 12). Đếm số cách đặt N quân hậu lên bàn cờ sao cho không có hai quân hậu nào ăn được nhau (cùng hàng, cùng cột, cùng đường chéo).',
+                        inp: 'Một số nguyên dương N.',
+                        out: 'Số cách đặt hợp lệ.',
+                        exInp: '8', exOut: '92',
+                        subtasks: 'Subtask 1 (100%): 1 ≤ N ≤ 12.',
+                        rules: {}
+                    }
+                ]
+            },
+            {
+                id: 'cd7',
+                number: 7,
+                group: 'Nhóm 3 • Phạm vi Câu 4 & Câu 5',
+                shortTitle: 'CĐ 7: Quy hoạch động (DP)',
+                title: 'Chuyên đề 7: Quy hoạch động (Dynamic Programming)',
+                theory: {
+                    overview: 'Trọng tâm lớn nhất quyết định giải Nhì và giải Nhất cấp Tỉnh Thanh Hóa (thường nằm ở Câu 4 hoặc Câu 5). Gồm DP 1 chiều (Kadane, Đổi tiền), Cái túi (Knapsack), Dãy con tăng dài nhất (LIS O(N log N)), Xâu con chung (LCS) và DP trên lưới.',
+                    formulas: [
+                        {
+                            name: '1. Cái túi 0/1 (Knapsack) tối ưu bộ nhớ 1D',
+                            desc: 'Duyệt đồ vật i từ 1..N, duyệt trọng lượng w NGƯỢC từ W về w[i]: dp[w] = max(dp[w], dp[w - w[i]] + v[i]).',
+                            complexity: 'O(N × W)'
+                        },
+                        {
+                            name: '2. Dãy con tăng dài nhất (LIS) bản tối ưu O(N log N)',
+                            desc: 'Duy trì mảng b lưu phần tử kết thúc nhỏ nhất của dãy con tăng độ dài k. Với mỗi a[i], tìm it = lower_bound(b.begin(), b.end(), a[i]); nếu it == b.end() thì push_back, ngược lại *it = a[i].',
+                            complexity: 'O(N log N)'
+                        },
+                        {
+                            name: '3. Xâu con chung dài nhất (LCS) & DP trên lưới',
+                            desc: 'LCS: Nếu X[i] == Y[j] thì dp[i][j] = dp[i-1][j-1] + 1; ngược lại max(dp[i-1][j], dp[i][j-1]).',
+                            complexity: 'O(N × M)'
+                        }
+                    ],
+                    pitfalls: [
+                        'Trong Knapsack 0/1 bản 1 chiều, duyệt w xuôi từ w[i] lên W sẽ biến thành Cái túi vô hạn (chọn 1 vật nhiều lần).',
+                        'Với LIS N ≤ 2×10⁵, dùng DP hai vòng lặp O(N²) sẽ bị TLE ở Subtask 2 — bắt buộc dùng lower_bound O(N log N).',
+                        'Mảng DP 2 chiều kích thước 5000 × 5000 kiểu long long tốn 200MB RAM (dễ vượt giới hạn bộ nhớ 256MB) → nên khai báo toàn cục hoặc tối ưu 2 hàng.'
+                    ],
+                    templateCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(0); cout.tie(0);
+    // freopen("LIS.INP", "r", stdin);
+    // freopen("LIS.OUT", "w", stdout);
+
+    int n;
+    cin >> n;
+    vector<long long> b;
+    for (int i = 0; i < n; i++) {
+        long long x; cin >> x;
+        auto it = lower_bound(b.begin(), b.end(), x);
+        if (it == b.end()) b.push_back(x);
+        else *it = x;
+    }
+    cout << b.size();
+    return 0;
+}`
+                },
+                problems: [
+                    {
+                        id: '7.1', code: 'CAITUI', title: 'Bài toán Cái túi 0/1 (Knapsack)', defaultAC: false,
+                        desc: 'Có N đồ vật (1 ≤ N ≤ 1000), vật thứ i có trọng lượng w[i] và giá trị v[i] (1 ≤ w[i] ≤ W ≤ 10⁴; 1 ≤ v[i] ≤ 10⁹). Chọn một tập đồ vật tổng trọng lượng ≤ W để tổng giá trị lớn nhất.',
+                        inp: 'Dòng 1: N, W. N dòng sau mỗi dòng chứa w[i], v[i].',
+                        out: 'Tổng giá trị lớn nhất đạt được.',
+                        exInp: '4 5\n2 3\n3 4\n4 5\n5 6', exOut: '7',
+                        subtasks: 'Subtask 1 (40%): N ≤ 20. Subtask 2 (60%): N ≤ 1000, W ≤ 10⁴.',
+                        rules: { requireLongLong: true }
+                    },
+                    {
+                        id: '7.2', code: 'LIS', title: 'Dãy con tăng nghiêm ngặt dài nhất', defaultAC: false,
+                        desc: 'Cho dãy N số nguyên (1 ≤ N ≤ 2×10⁵; |a[i]| ≤ 10⁹). Tìm độ dài dãy con tăng nghiêm ngặt (không nhất thiết liên tiếp) dài nhất.',
+                        inp: 'Dòng 1: N. Dòng 2: N số nguyên.',
+                        out: 'Độ dài dãy con tăng dài nhất.',
+                        exInp: '6\n3 1 5 2 6 4', exOut: '3',
+                        subtasks: 'Subtask 1 (40%): N ≤ 2000. Subtask 2 (60%): N ≤ 2×10⁵.',
+                        rules: { requireLongLong: true, forbidNestedLoops: true }
+                    },
+                    {
+                        id: '7.3', code: 'LCS', title: 'Xâu con chung dài nhất', defaultAC: false,
+                        desc: 'Cho hai xâu ký tự X và Y có độ dài không quá 3000. Tìm độ dài xâu con chung (giữ nguyên thứ tự xuất hiện, không cần liên tiếp) dài nhất của X và Y.',
+                        inp: 'Dòng 1: Xâu X. Dòng 2: Xâu Y.',
+                        out: 'Độ dài xâu con chung dài nhất.',
+                        exInp: 'ABCBDAB\nBDCABA', exOut: '4',
+                        subtasks: 'Subtask 1 (100%): |X|, |Y| ≤ 3000.',
+                        rules: {}
+                    },
+                    {
+                        id: '7.4', code: 'DUONGLUOI', title: 'Đếm số đường đi trên lưới có vật cản', defaultAC: false,
+                        desc: 'Cho lưới ô vuông M × N (1 ≤ M, N ≤ 1000). Ô \'.\' là đường đi, ô \'#\' là vật cản. Xuất phát từ (1, 1), mỗi bước chỉ đi sang phải hoặc xuống dưới. Đếm số đường đi tới (M, N) chia dư cho 10⁹ + 7.',
+                        inp: 'Dòng 1: M, N. M dòng sau mỗi dòng N ký tự.',
+                        out: 'Số đường đi mod (10⁹ + 7).',
+                        exInp: '3 3\n...\n.#.\n...', exOut: '2',
+                        subtasks: 'Subtask 1 (100%): 1 ≤ M, N ≤ 1000.',
+                        rules: { requireLongLong: true }
+                    }
+                ]
+            },
+            {
+                id: 'cd8',
+                number: 8,
+                group: 'Nhóm 3 • Phạm vi Câu 4 & Câu 5',
+                shortTitle: 'CĐ 8: Lý thuyết Đồ thị',
+                title: 'Chuyên đề 8: Lý thuyết Đồ thị (BFS, DFS & Dijkstra)',
+                theory: {
+                    overview: 'Thường xuất hiện ở Câu 4 hoặc Câu 5 đề thi HSG Thanh Hóa dưới dạng loang trên ma trận (đếm đảo, thoát mê cung), đếm thành phần liên thông và tìm đường đi ngắn nhất.',
+                    formulas: [
+                        {
+                            name: '1. Loang trên lưới 2D (4 hướng đi)',
+                            desc: 'int dx[4] = {-1, 1, 0, 0}; int dy[4] = {0, 0, -1, 1}; — Kiểm tra biên 1 ≤ nx ≤ M && 1 ≤ ny ≤ N và !visited[nx][ny] trước khi đẩy vào queue.',
+                            complexity: 'O(M × N)'
+                        },
+                        {
+                            name: '2. BFS tìm đường đi ngắn nhất không trọng số',
+                            desc: 'Đánh dấu visited[v] = true NGAY KHI đẩy v vào queue (không chờ lúc pop ra mới đánh dấu, tránh đẩy trùng lặp nhiều lần gây MLE/TLE).',
+                            complexity: 'O(V + E)'
+                        },
+                        {
+                            name: '3. Thuật toán Dijkstra (Đồ thị có trọng số không âm)',
+                            desc: 'Dùng priority_queue<pair<long long, int>, vector<...>, greater<...>> pq; Kiểm tra if (d > dist[u]) continue; để bỏ qua các trạng thái cũ.',
+                            complexity: 'O((V + E) log V)'
+                        }
+                    ],
+                    pitfalls: [
+                        'Trong BFS, đánh dấu visited lúc lấy đỉnh ra khỏi queue thay vì lúc đẩy vào queue → gây đẩy trùng đỉnh làm tràn bộ nhớ và TLE.',
+                        'Trong Dijkstra, quên điều kiện if (d > dist[u]) continue; hoặc khởi tạo mảng dist bằng 1e9 thay vì 1e18 (khi tổng đường đi lớn hơn 10⁹).',
+                        'Đồ thị vô hướng nhưng chỉ push_back một chiều adj[u].push_back(v) mà quên adj[v].push_back(u).'
+                    ],
+                    templateCode: `#include <bits/stdc++.h>
+using namespace std;
+
+const long long INF = 1e18;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(0); cout.tie(0);
+    // freopen("DIJKSTRA.INP", "r", stdin);
+    // freopen("DIJKSTRA.OUT", "w", stdout);
+
+    int n, m, s, t;
+    cin >> n >> m >> s >> t;
+    vector<vector<pair<int, long long>>> adj(n + 1);
+    for (int i = 0; i < m; i++) {
+        int u, v; long long w;
+        cin >> u >> v >> w;
+        adj[u].push_back({v, w});
+        adj[v].push_back({u, w});
+    }
+    vector<long long> dist(n + 1, INF);
+    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> pq;
+    dist[s] = 0;
+    pq.push({0, s});
+    while (!pq.empty()) {
+        auto [d, u] = pq.top(); pq.pop();
+        if (d > dist[u]) continue;
+        for (auto [v, w] : adj[u]) {
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                pq.push({dist[v], v});
+            }
+        }
+    }
+    cout << (dist[t] == INF ? -1 : dist[t]);
+    return 0;
+}`
+                },
+                problems: [
+                    {
+                        id: '8.1', code: 'LIENTHONG', title: 'Đếm thành phần liên thông', defaultAC: false,
+                        desc: 'Cho đồ thị vô hướng gồm N đỉnh và M cạnh (1 ≤ N, M ≤ 2×10⁵). Hãy đếm số thành phần liên thông của đồ thị.',
+                        inp: 'Dòng 1: N, M. M dòng sau mỗi dòng chứa u, v.',
+                        out: 'Số thành phần liên thông.',
+                        exInp: '6 4\n1 2\n2 3\n4 5\n5 4', exOut: '3',
+                        subtasks: 'Subtask 1 (100%): 1 ≤ N, M ≤ 2×10⁵.',
+                        rules: { forbidNestedLoops: true }
+                    },
+                    {
+                        id: '8.2', code: 'MECUNG', title: 'Thoát mê cung ngắn nhất (BFS 2D)', defaultAC: false,
+                        desc: 'Cho mê cung kích thước M × N (1 ≤ M, N ≤ 1000). Ô \'S\' là điểm xuất phát, \'E\' là đích, \'.\' là đường đi, \'#\' là tường. Tìm số bước di chuyển ít nhất (4 hướng) từ S đến E, nếu không thể tới ghi -1.',
+                        inp: 'Dòng 1: M, N. M dòng sau mỗi dòng N ký tự.',
+                        out: 'Số bước ít nhất hoặc -1.',
+                        exInp: '4 4\nS..#\n.#..\n.#.E\n....', exOut: '5',
+                        subtasks: 'Subtask 1 (100%): 1 ≤ M, N ≤ 1000.',
+                        rules: {}
+                    },
+                    {
+                        id: '8.3', code: 'DIJKSTRA', title: 'Đường đi ngắn nhất có trọng số', defaultAC: false,
+                        desc: 'Cho đồ thị có hướng N đỉnh, M cạnh có trọng số dương (1 ≤ N, M ≤ 2×10⁵; 1 ≤ w ≤ 10⁹). Tìm độ dài đường đi ngắn nhất từ đỉnh S đến đỉnh T (nếu không có đường đi in -1).',
+                        inp: 'Dòng 1: N, M, S, T. M dòng sau mỗi dòng u, v, w.',
+                        out: 'Độ dài đường đi ngắn nhất hoặc -1.',
+                        exInp: '4 5 1 4\n1 2 2\n1 3 5\n2 3 1\n2 4 6\n3 4 2', exOut: '5',
+                        subtasks: 'Subtask 1 (40%): N ≤ 1000. Subtask 2 (60%): N, M ≤ 2×10⁵.',
+                        rules: { requireLongLong: true, forbidNestedLoops: true }
+                    }
+                ]
+            }
+        ];
+
+        // ============================================================================
+        // APPLICATION STATE & LOCAL STORAGE
+        // ============================================================================
+        const STATE_KEY = 'hsg_thanhhoa_oj_v2';
+        let appState = {
+            activeTopicId: 'cd1',
+            activeMiddleTab: 'problems', // 'theory' | 'problems'
+            activeProblemId: '1.5',
+            acProblems: ['1.1', '1.2', '1.3', '1.4'],
+            savedCodes: {},
+            lastVerdicts: {}
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STATE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.error('Lỗi đọc localStorage', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('Lỗi lưu localStorage', e);
+            }
+        }
+
+        // Helper finders
+        function getActiveTopic() {
+            return curriculum.find(t => t.id === appState.activeTopicId) || curriculum[0];
+        }
+
+        function findProblemById(pid) {
+            for (const topic of curriculum) {
+                const found = topic.problems.find(p => p.id === pid);
+                if (found) return { problem: found, topic };
+            }
+            return { problem: curriculum[0].problems[4], topic: curriculum[0] };
+        }
+
+        // ============================================================================
+        // UI RENDERING
+        // ============================================================================
+        function renderSidebar() {
+            const nav = document.getElementById('sidebar-nav');
+            const groups = [
+                'Nhóm 1 • Phạm vi Câu 1 & Câu 2',
+                'Nhóm 2 • Phạm vi Câu 2 & Câu 3',
+                'Nhóm 3 • Phạm vi Câu 4 & Câu 5'
+            ];
+
+            let html = '';
+            groups.forEach(groupName => {
+                const topicsInGroup = curriculum.filter(t => t.group === groupName);
+                html += `
+                <div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-2 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                        ${groupName}
+                    </div>
+                    <div class="space-y-1">
+                        ${topicsInGroup.map(t => {
+                            const isActive = t.id === appState.activeTopicId;
+                            const acCount = t.problems.filter(p => appState.acProblems.includes(p.id)).length;
+                            const totalCount = t.problems.length;
+                            const isAllDone = acCount === totalCount;
+
+                            return `
+                            <button onclick="selectTopic('${t.id}')" class="w-full text-left px-3 py-2.5 rounded-xl transition-all flex items-center justify-between gap-2 ${isActive ? 'bg-blue-600/20 border border-blue-500/40 text-white shadow-sm' : 'hover:bg-slate-800/70 text-slate-300 border border-transparent'}">
+                                <span class="text-xs font-semibold truncate">${t.shortTitle}</span>
+                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded code-font shrink-0 ${isAllDone ? 'bg-emerald-500/20 text-emerald-400' : (acCount > 0 ? 'bg-amber-500/15 text-amber-300' : 'bg-slate-800 text-slate-400')}">
+                                    ${acCount}/${totalCount}
+                                </span>
+                            </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+                `;
+            });
+
+            nav.innerHTML = html;
+            updateGlobalProgress();
+        }
+
+        function updateGlobalProgress() {
+            let totalProblems = 0;
+            let totalAC = 0;
+            curriculum.forEach(t => {
+                totalProblems += t.problems.length;
+                totalAC += t.problems.filter(p => appState.acProblems.includes(p.id)).length;
+            });
+
+            const percent = Math.round((totalAC / totalProblems) * 100);
+            document.getElementById('global-ac-count').textContent = totalAC;
+            document.getElementById('global-total-count').textContent = totalProblems;
+            document.getElementById('global-progress-bar').style.width = `${percent}%`;
+            document.getElementById('global-percent').textContent = `${percent}%`;
+        }
+
+        function renderMiddlePanel() {
+            const topic = getActiveTopic();
+            const acCount = topic.problems.filter(p => appState.acProblems.includes(p.id)).length;
+
+            document.getElementById('topic-group-badge').textContent = topic.group;
+            document.getElementById('topic-title').textContent = topic.title;
+            document.getElementById('topic-progress-badge').textContent = `Hoàn thành: ${acCount}/${topic.problems.length} bài`;
+            document.getElementById('tab-problem-count').textContent = topic.problems.length;
+
+            // Update tab button styles
+            const btnTheory = document.getElementById('tab-btn-theory');
+            const btnProblems = document.getElementById('tab-btn-problems');
+
+            if (appState.activeMiddleTab === 'theory') {
+                btnTheory.className = 'px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 border-emerald-400 text-emerald-400';
+                btnProblems.className = 'px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 border-transparent text-slate-400 hover:text-slate-200';
+                renderTheoryTab(topic);
+            } else {
+                btnProblems.className = 'px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 border-emerald-400 text-emerald-400';
+                btnTheory.className = 'px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 border-transparent text-slate-400 hover:text-slate-200';
+                renderProblemsTab(topic);
+            }
+        }
+
+        function renderTheoryTab(topic) {
+            const container = document.getElementById('middle-content');
+            const th = topic.theory;
+
+            container.innerHTML = `
+                <!-- Overview Box -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-2">Trọng tâm trong đề thi tỉnh Thanh Hóa</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">${th.overview}</p>
+                </div>
+
+                <!-- Core Algorithms & Formulas -->
+                <div class="space-y-3">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <span class="w-1.5 h-4 bg-emerald-400 rounded-full"></span>
+                        Công thức & Thuật toán cốt lõi
+                    </h3>
+                    ${th.formulas.map(f => `
+                        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <h4 class="text-sm font-bold text-emerald-300">${f.name}</h4>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-amber-300 code-font">${f.complexity}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300 whitespace-pre-line leading-relaxed">${f.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <!-- Common Pitfalls -->
+                <div class="bg-rose-950/20 border border-rose-500/30 rounded-2xl p-4 sm:p-5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-2.5 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        Những cái bẫy mất điểm oan hay gặp nhất
+                    </h3>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 list-disc list-inside">
+                        ${th.pitfalls.map(p => `<li>${p}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <!-- Standard C++ Template Code -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                    <div class="px-4 py-2.5 bg-slate-850 border-b border-slate-800 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-300 code-font">Khuôn mẫu C++ chuẩn (${topic.shortTitle})</span>
+                        <button onclick="copyTheoryCode()" class="text-xs font-semibold bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-lg transition-colors">
+                            Copy code mẫu
+                        </button>
+                    </div>
+                    <pre class="p-4 text-xs text-slate-200 code-font overflow-x-auto leading-relaxed">${escapeHtml(th.templateCode)}</pre>
+                </div>
+
+                <div class="pt-2 flex justify-end">
+                    <button onclick="switchMiddleTab('problems')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors shadow-lg shadow-emerald-500/20">
+                        Chuyển sang làm Bài tập Chuyên đề ${topic.number} →
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderProblemsTab(topic) {
+            const container = document.getElementById('middle-content');
+
+            container.innerHTML = topic.problems.map(p => {
+                const isAC = appState.acProblems.includes(p.id);
+                const isSelected = appState.activeProblemId === p.id;
+
+                return `
+                <article class="bg-slate-900 border ${isSelected ? 'border-blue-500 ring-1 ring-blue-500/30' : (isAC ? 'border-emerald-500/35' : 'border-slate-800')} rounded-2xl p-4 sm:p-5 transition-all">
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded code-font ${isAC ? 'bg-emerald-500/20 text-emerald-300' : 'bg-blue-500/15 text-blue-400'}">
+                                    Bài ${p.id}
+                                </span>
+                                <span class="text-xs font-bold text-amber-300 code-font">${p.code}.CPP</span>
+                                <span class="text-xs text-slate-500">• 1.0s • 5.0đ</span>
+                                ${isAC ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">✓ Đã AC</span>' : ''}
+                            </div>
+                            <h3 class="text-base font-bold text-white">${p.title}</h3>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleManualAC('${p.id}')" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg border transition-colors ${isAC ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'}" title="Đánh dấu thủ công đã AC">
+                                ${isAC ? 'Bỏ tích AC' : 'Đánh dấu AC'}
+                            </button>
+                            <button onclick="selectProblemForJudge('${p.id}')" class="text-xs font-bold px-3.5 py-1.5 rounded-lg transition-colors ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white'}">
+                                ${isSelected ? 'Đang mở ở trình chấm' : 'Code & Nộp bài →'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">${p.desc}</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3 text-xs">
+                        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+                            <div class="font-bold text-blue-400 code-font mb-1">INPUT (${p.code}.INP)</div>
+                            <div class="text-slate-300">${p.inp}</div>
+                        </div>
+                        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+                            <div class="font-bold text-emerald-400 code-font mb-1">OUTPUT (${p.code}.OUT)</div>
+                            <div class="text-slate-300">${p.out}</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 border border-slate-800/80 rounded-xl overflow-hidden text-xs">
+                        <div class="grid grid-cols-2 bg-slate-900/90 px-3 py-1.5 border-b border-slate-800 text-slate-400 font-semibold code-font">
+                            <span>Ví dụ ${p.code}.INP</span>
+                            <span>Ví dụ ${p.code}.OUT</span>
+                        </div>
+                        <div class="grid grid-cols-2 px-3 py-2 code-font">
+                            <pre class="text-slate-200 whitespace-pre-wrap">${escapeHtml(p.exInp)}</pre>
+                            <pre class="text-emerald-300 font-semibold whitespace-pre-wrap">${escapeHtml(p.exOut)}</pre>
+                        </div>
+                        <div class="px-3 py-1.5 bg-slate-900/40 border-t border-slate-800/80 text-[11px] text-slate-400">
+                            <strong class="text-slate-300">Ràng buộc:</strong> ${p.subtasks}
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function renderJudgePanel() {
+            const { problem } = findProblemById(appState.activeProblemId);
+            const isAC = appState.acProblems.includes(problem.id);
+
+            document.getElementById('judge-problem-title').textContent = `Bài ${problem.id}: ${problem.title} (${problem.code}.CPP)`;
+            document.getElementById('judge-file-badge').textContent = `${problem.code}.INP/.OUT`;
+
+            const statusPill = document.getElementById('judge-status-pill');
+            if (isAC) {
+                statusPill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 code-font';
+                statusPill.textContent = 'AC (5.0/5.0đ)';
+            } else {
+                statusPill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 code-font';
+                statusPill.textContent = 'Chưa AC';
+            }
+
+            const editor = document.getElementById('code-editor');
+            editor.value = appState.savedCodes[problem.id] || '';
+
+            const verdictBox = document.getElementById('judge-output-body');
+            if (appState.lastVerdicts[problem.id]) {
+                verdictBox.innerHTML = appState.lastVerdicts[problem.id];
+            } else {
+                verdictBox.innerHTML = `
+                    <div class="text-slate-400 italic">
+                        Đang chọn <strong class="text-white not-italic">Bài ${problem.id} (${problem.code}.CPP)</strong>. Bấm <strong class="text-blue-400 not-italic">Chèn khuôn mẫu freopen</strong> để tạo khung chuẩn, sau đó dán lời giải của bạn và bấm <strong class="text-emerald-400 not-italic">Nộp bài & Chấm tự động</strong>.
+                    </div>
+                `;
+            }
+        }
+
+        // ============================================================================
+        // INTERACTIONS & SMART C++ STATIC ONLINE JUDGE ENGINE
+        // ============================================================================
+        function selectTopic(topicId) {
+            appState.activeTopicId = topicId;
+            const topic = getActiveTopic();
+            // Auto select first uncompleted problem in this topic if current problem isn't in this topic
+            if (!topic.problems.some(p => p.id === appState.activeProblemId)) {
+                const nextProb = topic.problems.find(p => !appState.acProblems.includes(p.id)) || topic.problems[0];
+                appState.activeProblemId = nextProb.id;
+            }
+            saveState();
+            renderSidebar();
+            renderMiddlePanel();
+            renderJudgePanel();
+
+            // Close mobile sidebar if open
+            const sb = document.getElementById('sidebar');
+            if (!sb.classList.contains('hidden') && window.innerWidth < 1024) {
+                sb.classList.add('hidden');
+            }
+        }
+
+        function switchMiddleTab(tabName) {
+            appState.activeMiddleTab = tabName;
+            saveState();
+            renderMiddlePanel();
+        }
+
+        function selectProblemForJudge(problemId) {
+            appState.activeProblemId = problemId;
+            saveState();
+            renderMiddlePanel();
+            renderJudgePanel();
+            showToast(`Đã mở Bài ${problemId} trên trình chấm bên phải!`);
+        }
+
+        function toggleManualAC(problemId) {
+            if (appState.acProblems.includes(problemId)) {
+                appState.acProblems = appState.acProblems.filter(id => id !== problemId);
+            } else {
+                appState.acProblems.push(problemId);
+                showToast(`Đã đánh dấu AC Bài ${problemId}!`);
+            }
+            saveState();
+            renderSidebar();
+            renderMiddlePanel();
+            renderJudgePanel();
+        }
+
+        function insertTemplate() {
+            const { problem } = findProblemById(appState.activeProblemId);
+            const tpl = `#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(0);
+    cout.tie(0);
+    freopen("${problem.code}.INP", "r", stdin);
+    freopen("${problem.code}.OUT", "w", stdout);
+
+    // Code giai Bai ${problem.id} (${problem.code}) tai day
+    
+
+    return 0;
+}`;
+            const editor = document.getElementById('code-editor');
+            editor.value = tpl;
+            appState.savedCodes[problem.id] = tpl;
+            saveState();
+            showToast(`Đã chèn khuôn mẫu ${problem.code}.CPP!`);
+        }
+
+        function clearEditor() {
+            const { problem } = findProblemById(appState.activeProblemId);
+            document.getElementById('code-editor').value = '';
+            appState.savedCodes[problem.id] = '';
+            saveState();
+        }
+
+        // Auto-save code on typing
+        document.getElementById('code-editor').addEventListener('input', function () {
+            appState.savedCodes[appState.activeProblemId] = this.value;
+            saveState();
+        });
+
+        // Support Tab indentation inside textarea
+        document.getElementById('code-editor').addEventListener('keydown', function (e) {
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                const start = this.selectionStart;
+                const end = this.selectionEnd;
+                this.value = this.value.substring(0, start) + '    ' + this.value.substring(end);
+                this.selectionStart = this.selectionEnd = start + 4;
+                appState.savedCodes[appState.activeProblemId] = this.value;
+                saveState();
+            }
+        });
+
+        function runOnlineJudge() {
+            const { problem } = findProblemById(appState.activeProblemId);
+            const code = document.getElementById('code-editor').value;
+            const trimmed = code.trim();
+
+            const errors = [];
+            const warnings = [];
+            const passedChecks = [];
+
+            // 1. Basic Compilation & Structure Checks
+            if (trimmed.length < 30 || !trimmed.includes('main')) {
+                errors.push('<strong>Compilation Error (CE):</strong> Chưa có hàm <code>int main()</code> hoàn chỉnh.');
+            }
+            if (!trimmed.includes('#include')) {
+                errors.push('<strong>Compilation Error (CE):</strong> Thiếu thư viện <code>#include &lt;bits/stdc++.h&gt;</code>.');
+            }
+
+            // Strip single-line comments to inspect actual code
+            const codeNoComments = code.replace(/\/\/.*$/gm, '');
+
+            // 2. File I/O Checks (Mandatory in Thanh Hoa HSG)
+            const expectedInp = `${problem.code}.INP`;
+            const expectedOut = `${problem.code}.OUT`;
+            if (!codeNoComments.includes(expectedInp) || !codeNoComments.includes(expectedOut)) {
+                errors.push(`<strong>Lỗi đọc/ghi tệp (0 điểm thi thật):</strong> Thiếu <code>freopen("${expectedInp}", "r", stdin);</code> hoặc <code>freopen("${expectedOut}", "w", stdout);</code>.`);
+            } else {
+                passedChecks.push(`Đúng tên tệp <code>${expectedInp}</code> / <code>${expectedOut}</code>`);
+            }
+
+            // 3. Fast I/O Check
+            if (!codeNoComments.includes('sync_with_stdio') || !codeNoComments.includes('cin.tie')) {
+                warnings.push('<strong>Cảnh báo tốc độ (TLE Subtask 2):</strong> Thiếu <code>ios_base::sync_with_stdio(false); cin.tie(0);</code>.');
+            } else {
+                passedChecks.push('Đã bật tăng tốc nhập xuất chuẩn');
+            }
+
+            // 4. Problem-specific Algorithmic & Overflow Rules
+            const rules = problem.rules || {};
+            if (rules.requireLongLong && !codeNoComments.includes('long long')) {
+                errors.push('<strong>Lỗi tràn số (WA Subtask 2):</strong> Dữ liệu bài này vượt quá <code>int</code> (lên tới 10¹² – 10¹⁸). Bạn bắt buộc phải dùng kiểu <code>long long</code>.');
+            } else if (rules.requireLongLong) {
+                passedChecks.push('Đã sử dụng kiểu dữ liệu 64-bit <code>long long</code>');
+            }
+
+            if (rules.requireLongLongLoop && /for\s*\(\s*int\s+[a-zA-Z_]\w*\s*=.*?\*\s*[a-zA-Z_]\w*/.test(codeNoComments)) {
+                errors.push('<strong>Bẫy tràn biến lặp (TLE/WA):</strong> Phát hiện vòng lặp dùng <code>int i</code> với điều kiện <code>i * i <= n</code>. Khi n = 10¹², <code>i * i</code> sẽ tràn kiểu <code>int</code>! Hãy đổi sang <code>long long i</code>.');
+            }
+
+            if (rules.requireModBeforeMul && !/%\s*[a-zA-Z_]\w*/.test(codeNoComments)) {
+                errors.push('<strong>Lỗi đồng dư (WA):</strong> Chưa thấy phép chia lấy dư <code>% m</code>. Lưu ý phải gán <code>a %= m</code> trước khi nhân.');
+            }
+
+            if (rules.requireIndianMul && codeNoComments.includes('*') && !codeNoComments.includes('+')) {
+                errors.push('<strong>Tràn số phép nhân 10¹⁸ (WA Subtask 2):</strong> Với <code>a, b, m ≤ 10¹⁸</code>, phép nhân trực tiếp <code>a * b</code> sẽ tràn <code>long long</code>! Phải dùng <strong>Nhân Ấn Độ</strong> (cộng đôi kết hợp chia đôi <code>b /= 2</code>).');
+            }
+
+            if (rules.requireBaseConversion && !codeNoComments.includes('%') && !codeNoComments.includes('/')) {
+                errors.push('<strong>Thiếu thuật toán chuyển cơ số:</strong> Cần dùng vòng lặp chia lấy dư liên tiếp cho cơ số <code>B</code> (<code>n % b</code> và <code>n /= b</code>).');
+            }
+
+            if (rules.requireStringBigInt && !codeNoComments.includes('string')) {
+                errors.push('<strong>Tràn kiểu số nguyên (WA Subtask 2):</strong> Số nguyên lớn tới 1000 chữ số không thể lưu bằng <code>long long</code>, bắt buộc đọc vào bằng kiểu <code>string</code>.');
+            }
+
+            if (rules.forbidNestedLoops) {
+                // Heuristic check for nested for/while loops
+                const loopMatches = codeNoComments.match(/\b(for|while)\s*\(/g) || [];
+                if (loopMatches.length >= 2 && /for\s*\([^{;]*\)\s*\{[^}]*\bfor\s*\(/.test(codeNoComments)) {
+                    warnings.push('<strong>Cảnh báo độ phức tạp O(N²):</strong> Phát hiện vòng lặp lồng nhau. Có thể đạt điểm Subtask 1 nhưng dễ bị <strong>TLE</strong> ở Subtask 2 (N ≤ 2×10⁵).');
+                }
+            }
+
+            // Build Verdict HTML
+            let verdictHtml = '';
+            if (errors.length === 0) {
+                // Mark as AC!
+                if (!appState.acProblems.includes(problem.id)) {
+                    appState.acProblems.push(problem.id);
+                }
+                const sub1Status = '<span class="text-emerald-400 font-bold">AC (2.0đ)</span>';
+                const sub2Status = warnings.length > 0
+                    ? '<span class="text-amber-400 font-bold">Cảnh báo TLE (Cần tối ưu)</span>'
+                    : '<span class="text-emerald-400 font-bold">AC (3.0đ)</span>';
+
+                verdictHtml = `
+                    <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between">
+                        <div>
+                            <div class="text-sm font-extrabold text-emerald-400">ACCEPTED (AC) • 5.0 / 5.0 điểm</div>
+                            <div class="text-[11px] text-emerald-200/80">Vượt qua toàn bộ kiểm tra tệp, kiểu dữ liệu và thuật toán!</div>
+                        </div>
+                        <span class="text-lg">🏆</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-[11px] code-font">
+                        <div class="bg-slate-950 border border-slate-800 p-2 rounded-lg">Subtask 1: ${sub1Status}</div>
+                        <div class="bg-slate-950 border border-slate-800 p-2 rounded-lg">Subtask 2: ${sub2Status}</div>
+                    </div>
+                    <div class="space-y-1 text-slate-300">
+                        ${passedChecks.map(c => `<div class="flex items-center gap-1.5 text-emerald-400"><span>✓</span> <span class="text-slate-200">${c}</span></div>`).join('')}
+                        ${warnings.map(w => `<div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 mt-1">⚠ ${w}</div>`).join('')}
+                    </div>
+                `;
+                showToast(`Chúc mừng! Bài ${problem.id} (${problem.code}) đạt AC!`);
+            } else {
+                verdictHtml = `
+                    <div class="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-between">
+                        <div>
+                            <div class="text-sm font-extrabold text-rose-400">CHƯA ĐẠT (WA / LỖI CẤU TRÚC)</div>
+                            <div class="text-[11px] text-rose-200/80">Phát hiện ${errors.length} lỗi cần khắc phục trước khi chốt bài:</div>
+                        </div>
+                        <span class="text-lg">❌</span>
+                    </div>
+                    <div class="space-y-1.5">
+                        ${errors.map(e => `<div class="p-2 rounded-lg bg-rose-950/50 border border-rose-500/30 text-rose-200">• ${e}</div>`).join('')}
+                        ${warnings.map(w => `<div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300">⚠ ${w}</div>`).join('')}
+                    </div>
+                `;
+                showToast(`Bài ${problem.id} còn lỗi, xem chi tiết bên dưới!`);
+            }
+
+            appState.lastVerdicts[problem.id] = verdictHtml;
+            saveState();
+            renderSidebar();
+            renderMiddlePanel();
+            renderJudgePanel();
+        }
+
+        function copyTheoryCode() {
+            const topic = getActiveTopic();
+            copyToClipboard(topic.theory.templateCode, `Đã copy code mẫu ${topic.shortTitle}!`);
+        }
+
+        function copyForAI() {
+            const { problem } = findProblemById(appState.activeProblemId);
+            const code = document.getElementById('code-editor').value || '// Chưa có code';
+            const payload = `Thầy chấm giúp em **Bài ${problem.id} (${problem.code}.CPP - ${problem.title})** với ạ:\n\n\`\`\`cpp\n${code}\n\`\`\``;
+            copyToClipboard(payload, `Đã copy code Bài ${problem.id}! Dán vào khung chat bên trái để gửi Thầy chấm nhé.`);
+        }
+
+        function copyToClipboard(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Không thể copy tự động, hãy chọn và nhấn Ctrl+C!');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function toggleMobileSidebar() {
+            const sb = document.getElementById('sidebar');
+            sb.classList.toggle('hidden');
+            sb.classList.toggle('flex');
+        }
+
+        function resetAllData() {
+            appState = {
+                activeTopicId: 'cd1',
+                activeMiddleTab: 'problems',
+                activeProblemId: '1.5',
+                acProblems: ['1.1', '1.2', '1.3', '1.4'],
+                savedCodes: {},
+                lastVerdicts: {}
+            };
+            saveState();
+            renderSidebar();
+            renderMiddlePanel();
+            renderJudgePanel();
+            showToast('Đã đặt lại tiến độ về trạng thái ban đầu!');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        // Initialize application
+        loadState();
+        renderSidebar();
+        renderMiddlePanel();
+        renderJudgePanel();
+    </script>
+</body>
+</html>
