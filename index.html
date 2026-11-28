@@ -449,7 +449,7 @@
       <div id="ide-split-wrapper" class="grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[740px]">
         <!-- Left Pane: 4-Tab Problem Workspace (Đề bài & Subtask | Gợi ý 3 cấp | Lời giải & Code C++ | AI Coach Hội thoại) -->
         <div id="ide-left-pane" class="lg:col-span-5 card-surface rounded-2xl flex flex-col overflow-hidden max-h-[850px]">
-          <!-- 4 Sub-tabs Header matching v3.1 -->
+          <!-- 4 Sub-tabs Header -->
           <div class="px-3 pt-2.5 bg-obsidian-950/90 border-b border-slate-800 flex items-center gap-1 overflow-x-auto shrink-0">
             <button id="left-subtab-statement" onclick="switchIdeLeftTab('statement')" class="ide-left-tab px-3 py-2 text-xs font-bold border-b-2 border-sky-400 text-sky-400 whitespace-nowrap transition-all">
               Đề bài & Subtask
@@ -503,11 +503,16 @@
           <!-- Sub-tab 4: Conversational AI Coach (4 Quick Modes + Multi-turn Chat) -->
           <div id="ide-left-panel-ai" class="hidden p-4 flex-1 flex flex-col justify-between gap-3 overflow-hidden">
             <div class="space-y-2.5 shrink-0">
-              <div>
-                <h3 class="text-base font-extrabold text-sky-400">Trợ lý Huấn luyện AI Coach</h3>
-                <p class="text-xs text-slate-400">Hỏi đáp tự do nhiều lượt hoặc chọn 1 trong 4 chế độ phân tích nhanh.</p>
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-extrabold text-sky-400">Trợ lý Huấn luyện AI Coach</h3>
+                  <p class="text-xs text-slate-400">Hỏi đáp tự do nhiều lượt hoặc chọn 1 trong 4 chế độ phân tích nhanh.</p>
+                </div>
+                <span id="ai-active-model-badge" class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 font-mono text-[10px] text-emerald-400 shrink-0">
+                  Auto-Fallback 2.5/3.8
+                </span>
               </div>
-              <!-- 4 Quick Action Buttons matching v3.1 -->
+              <!-- 4 Quick Action Buttons -->
               <div class="grid grid-cols-2 gap-2">
                 <button onclick="triggerAICoachMode('HINT')" class="p-2.5 rounded-xl bg-sky-950/50 hover:bg-sky-900/60 border border-sky-500/40 text-left text-xs font-bold text-sky-300 transition-all">
                   1. HINT (Gợi ý hướng đi)
@@ -532,7 +537,7 @@
             <!-- Chat Input Form -->
             <div class="flex items-center gap-2 shrink-0">
               <input id="ai-chat-input" type="text" placeholder="Hỏi AI Coach về thuật toán, độ phức tạp hoặc lỗi code..." onkeydown="if(event.key==='Enter') sendAIChatMessage()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
-              <button onclick="sendAIChatMessage()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-extrabold text-white shrink-0">
+              <button id="ai-chat-send-btn" onclick="sendAIChatMessage()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-extrabold text-white shrink-0">
                 Gửi ↑
               </button>
             </div>
@@ -568,7 +573,7 @@
 
           <!-- Custom Input + Judge Result Split Panel -->
           <div class="grid grid-cols-1 md:grid-cols-12 gap-3 flex-1">
-            <!-- Custom Input Box (matching v3.1) -->
+            <!-- Custom Input Box -->
             <div class="md:col-span-5 card-surface rounded-2xl p-3.5 flex flex-col gap-2">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">DỮ LIỆU VÀO TÙY CHỈNH (CUSTOM INPUT)</span>
@@ -598,7 +603,7 @@
 
     <!-- ==================== TAB 5: UNIFIED 150-MINUTE MOCK EXAM ROOM ==================== -->
     <section id="view-exam" class="hidden space-y-5">
-      <!-- STAGE A: EXAM PAPERS CATALOG (NHƯ MẪU VER 3.1) -->
+      <!-- STAGE A: EXAM PAPERS CATALOG -->
       <div id="exam-catalog-stage" class="space-y-5">
         <div class="card-surface rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-amber-500/30">
           <div class="space-y-1.5">
@@ -618,7 +623,7 @@
         </div>
 
         <div id="exam-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          <!-- Rendered exam cards matching v3.1 layout -->
+          <!-- Rendered exam cards -->
         </div>
       </div>
 
@@ -632,7 +637,7 @@
                 ← Danh sách Bộ đề
               </button>
               <span id="exam-active-code" class="px-2.5 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 font-mono text-xs font-bold">
-                TH-REF-2025
+                TH-REF-2018
               </span>
               <span id="exam-status-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-semibold">
                 ⏱️ Đang tính giờ làm bài
@@ -748,7 +753,7 @@
         <div>
           <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">🔓 QUYỀN QUẢN TRỊ VIÊN ĐÃ MỞ KHÓA</span>
           <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1.5">🛠️ Admin Studio • Quản Lý Ngân Hàng Đề & Test Ẩn</h2>
-          <p class="text-xs text-slate-400">Thêm bài tập mới, sinh bài biến thể tự động kèm 1.000 test ẩn theo Subtask và xuất/nhập gói đề JSON cho cả nhóm.</p>
+          <p class="text-xs text-slate-400">Thêm bài tập mới, sinh bài biến thể tự động (hoặc dùng AI tạo đề chuẩn Thanh Hóa) kèm 1.000 test ẩn theo Subtask và xuất/nhập gói đề JSON.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="exportFullBankJSON()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">📤 Xuất Kho Đề (.json)</button>
@@ -809,15 +814,20 @@
           </button>
         </div>
 
-        <!-- Quick Variant Generator & PIN Security -->
+        <!-- Quick Variant Generator, AI Problem Builder & PIN Security -->
         <div class="lg:col-span-5 space-y-5">
           <div class="card-surface rounded-2xl p-5 space-y-3">
             <h3 class="text-base font-extrabold text-white border-b border-slate-800 pb-2.5">⚡ Sinh Nhanh Bài Biến Thể Theo Chuyên Đề</h3>
-            <p class="text-xs text-slate-400">Tự động sinh bài luyện tập mới kèm bộ chấm 1.000 test ẩn theo chuyên đề bạn chọn.</p>
+            <p class="text-xs text-slate-400">Tự động sinh bài luyện tập mới (hoặc dùng Gemini AI biên soạn đề bài mới hoàn chỉnh) kèm bộ chấm 1.000 test ẩn.</p>
             <select id="admin-gen-topic" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-xs text-white"></select>
-            <button onclick="adminGenerateVariantProblem()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-extrabold text-white">
-              🎲 Sinh Bài Mới + 1.000 Test Ẩn
-            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button onclick="adminGenerateVariantProblem()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-extrabold text-white">
+                🎲 Sinh Nhanh Cục Bộ
+              </button>
+              <button id="admin-ai-gen-btn" onclick="adminGenerateAIProblem()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white">
+                ✨ AI Biên Soạn Đề Mới
+              </button>
+            </div>
           </div>
 
           <div class="card-surface rounded-2xl p-5 space-y-3">
@@ -854,7 +864,7 @@
           <label class="block text-slate-300 font-semibold mb-1">Gemini API Key cá nhân (Lưu cục bộ trên máy bạn)</label>
           <input id="profile-apikey-input" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-white font-mono text-sm focus:border-sky-500 focus:outline-none" />
           <p class="text-[11px] text-slate-400 mt-1">
-            Mỗi bạn tự gắn API Key miễn phí từ Google AI Studio để dùng AI Coach riêng tư mà không ảnh hưởng người khác.
+            Mỗi bạn tự gắn API Key miễn phí từ Google AI Studio để dùng AI Coach riêng tư. Hệ thống tự động định tuyến qua các model mới nhất (<strong>gemini-2.5-flash-lite</strong>, <strong>gemini-2.5-flash</strong>, <strong>gemini-3.8-flash</strong>, <strong>gemini-2.5-pro</strong>, <strong>gemini-3.8-pro</strong>) để chống quá tải.
           </p>
         </div>
       </div>
@@ -1707,7 +1717,7 @@ int main() {
         title: "Số nguyên tố đối xứng trong đoạn [A, B]",
         statement: `Cho $A, B$ ($1 \\le A \\le B \\le 10^6$). Đếm số lượng số vừa là số nguyên tố, vừa là số đối xứng (đọc xuôi ngược giống nhau) trong đoạn $[A, B]$.\n\n### Dữ liệu vào (NTDOIXUNG.INP)\n- Hai số $A, B$.\n\n### Kết quả (NTDOIXUNG.OUT)\n- Số lượng số thỏa mãn.`,
         examples: [
-          { input: "10 150", output: "6", explanation: "Gồm: 11, 101, 131 (chỉ có 3 số! À: 11, 101, 131 -> output là 3)." },
+          { input: "10 150", output: "3", explanation: "Các số vừa nguyên tố vừa đối xứng trong [10, 150] gồm: 11, 101, 131 (3 số)." },
           { input: "1 20", output: "5", explanation: "Gồm: 2, 3, 5, 7, 11." }
         ],
         keywords: ["vector", "freopen"],
@@ -1741,7 +1751,7 @@ int main() {
         statement: `Số bán nguyên tố là số nguyên dương bằng tích của đúng hai số nguyên tố (có thể giống nhau, VD: $4 = 2 \\times 2, 6 = 2 \\times 3$). Cho $N$ ($1 \\le N \\le 10^6$), đếm có bao nhiêu số bán nguyên tố $\\le N$.\n\n### Dữ liệu vào (BANNT.INP)\n- Số nguyên $N$.\n\n### Kết quả (BANNT.OUT)\n- Số lượng số bán nguyên tố $\\le N$.`,
         examples: [
           { input: "10", output: "4", explanation: "Các số bán nguyên tố <= 10 là: 4 (2*2), 6 (2*3), 9 (3*3), 10 (2*5)." },
-          { input: "20", output: "7", explanation: "Gồm: 4, 6, 9, 10, 14, 15." }
+          { input: "20", output: "6", explanation: "Gồm: 4, 6, 9, 10, 14, 15." }
         ],
         keywords: ["vector", "freopen"],
         timeLimit: "1.0s", memoryLimit: "256MB"
@@ -2467,7 +2477,7 @@ int main() {
     ];
 
     /* =========================================================================
-       3. COMPLETE 20 EXAM TRAPS HANDBOOK (KHÔI PHỤC TRỌN VẸN 20 BẪY)
+       3. COMPLETE 20 EXAM TRAPS HANDBOOK
        ========================================================================= */
     const EXAM_TRAPS = [
       {
@@ -2630,7 +2640,7 @@ int main() {
       examTimerInterval: null,
       isStatementExpanded: false,
       ideLeftTab: "statement",
-      aiChatHistories: {},   // { problemId: [ { role: 'user'|'ai', mode?: string, text: string } ] }
+      aiChatHistories: {},   // { problemId: [ { role: 'user'|'ai', mode?: string, modelUsed?: string, text: string } ] }
       unlockedHints: {}       // { problemId: numberOfUnlockedLevels }
     };
 
@@ -2659,7 +2669,7 @@ int main() {
         const savedExams = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXAM_PAPERS));
         if (Array.isArray(savedExams) && savedExams.length > 0) {
           appState.examPapers = savedExams;
-          appState.activeExamId = savedExams[0].id;
+          appState.activeExamId = null; // Start at catalog view on fresh load
         }
       } catch (e) {
         console.error("Error loading state:", e);
@@ -3567,8 +3577,93 @@ int main() {
     }
 
     /* =========================================================================
-       9. CONVERSATIONAL AI COACH (4 QUICK MODES + MULTI-TURN CHAT)
+       9. MULTI-MODEL GEMINI ROUTER & CONVERSATIONAL AI COACH
        ========================================================================= */
+    const GEMINI_FALLBACK_MODELS = [
+      "gemini-2.5-flash-lite",
+      "gemini-2.5-flash",
+      "gemini-3.8-flash",
+      "gemini-2.5-pro",
+      "gemini-3.8-pro"
+    ];
+
+    /**
+     * Định tuyến gọi Gemini API thông minh với danh sách model dự phòng
+     * và cơ chế tự thử lại theo cấp số nhân (Exponential Backoff) khi gặp 429 / 503.
+     */
+    async function callGeminiWithFallback(promptText, apiKey, onModelSwitch = null) {
+      const cleanKey = (apiKey || "").trim();
+      if (!cleanKey) {
+        throw new Error("MISSING_API_KEY");
+      }
+
+      const maxRetries = 2;
+      let lastErrorMessage = "Không thể kết nối tới máy chủ Gemini API.";
+
+      for (const modelName of GEMINI_FALLBACK_MODELS) {
+        if (typeof onModelSwitch === "function") {
+          onModelSwitch(modelName);
+        }
+
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+          try {
+            const response = await fetch(apiUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: promptText }] }]
+              })
+            });
+
+            if (response.status === 429 || response.status === 503) {
+              lastErrorMessage = `Model ${modelName} đang quá tải (${response.status}).`;
+              if (attempt < maxRetries) {
+                const waitMs = 1000 * Math.pow(2, attempt);
+                await new Promise(resolve => setTimeout(resolve, waitMs));
+                continue;
+              }
+              // Hết lượt retry cho model này -> tự động chuyển sang model kế tiếp
+              break;
+            }
+
+            const data = await response.json();
+            if (!response.ok) {
+              const apiErr = data?.error?.message || `HTTP ${response.status}`;
+              lastErrorMessage = `[${modelName}] ${apiErr}`;
+              // Nếu khóa API sai hoàn toàn thì dừng ngay không cần thử model khác
+              if (response.status === 400 && apiErr.toLowerCase().includes("api key")) {
+                throw new Error("API Key không hợp lệ. Vui lòng kiểm tra lại trong phần Hồ sơ học viên.");
+              }
+              // Nếu model chưa khả dụng (404) hoặc bị giới hạn -> chuyển sang model dự phòng tiếp theo
+              break;
+            }
+
+            const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (replyText) {
+              return { text: replyText, model: modelName };
+            }
+
+            lastErrorMessage = `[${modelName}] Phản hồi rỗng từ mô hình.`;
+            break;
+          } catch (err) {
+            if (err.message && err.message.includes("API Key không hợp lệ")) {
+              throw err;
+            }
+            lastErrorMessage = `[${modelName}] ${err.message || "Lỗi kết nối mạng"}`;
+            if (attempt < maxRetries) {
+              await new Promise(resolve => setTimeout(resolve, 1000 * Math.pow(2, attempt)));
+              continue;
+            }
+            break;
+          }
+        }
+      }
+
+      throw new Error(lastErrorMessage);
+    }
+
     function renderAIChatHistory(prob) {
       const chatBox = document.getElementById("ai-chat-history");
       if (!chatBox) return;
@@ -3604,6 +3699,7 @@ int main() {
         return `
           <div class="flex justify-start">
             <div class="max-w-[95%] px-3.5 py-2.5 rounded-2xl rounded-tl-sm bg-slate-900 border border-slate-800 text-slate-200 problem-prose">
+              ${msg.modelUsed ? `<div class="text-[10px] font-mono text-emerald-400 mb-1">⚡ ${escapeHtml(msg.modelUsed)}</div>` : ''}
               ${marked.parse(msg.text)}
             </div>
           </div>
@@ -3631,6 +3727,8 @@ int main() {
       const topic = TOPICS.find(t => t.id === prob.topicId);
       const code = monacoEditor ? monacoEditor.getValue() : "";
       const inputEl = document.getElementById("ai-chat-input");
+      const sendBtn = document.getElementById("ai-chat-send-btn");
+      const modelBadge = document.getElementById("ai-active-model-badge");
 
       const userText = overridePrompt || (inputEl ? inputEl.value.trim() : "");
       if (!userText) return;
@@ -3656,13 +3754,16 @@ int main() {
           localReply = `Về câu hỏi *"${userText}"* cho bài **${prob.code}**:\n- Hướng tiếp cận chuẩn sử dụng \`${(prob.keywords || []).join("`, `")}\`.\n- Hiện code của bạn đạt **${evalRes.passedTests}/1000 test** (${evalRes.verdict}).\n\n> 💡 *Gắn **Gemini API Key cá nhân** ở nút Hồ sơ góc trên bên phải để trò chuyện AI tự do không giới hạn!*`;
         }
 
-        appState.aiChatHistories[prob.id].push({ role: "ai", text: localReply });
+        appState.aiChatHistories[prob.id].push({ role: "ai", modelUsed: "Phân tích nội bộ (Offline)", text: localReply });
         renderAIChatHistory(prob);
         return;
       }
 
-      // Show typing bubble
-      appState.aiChatHistories[prob.id].push({ role: "ai", text: "*🤖 AI Coach đang suy nghĩ và phân tích mã nguồn của bạn...*" });
+      if (sendBtn) sendBtn.disabled = true;
+      appState.aiChatHistories[prob.id].push({
+        role: "ai",
+        text: "*🤖 AI Coach đang phân tích mã nguồn & tự động chọn model tối ưu...*"
+      });
       renderAIChatHistory(prob);
 
       try {
@@ -3683,23 +3784,24 @@ ${recentContext}
 
 Yêu cầu mới nhất của học sinh: ${userText}`;
 
-       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        const result = await callGeminiWithFallback(prompt, apiKey, (activeModel) => {
+          if (modelBadge) modelBadge.textContent = activeModel;
         });
-        const data = await res.json();
-        const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!replyText) throw new Error(data?.error?.message || "Không nhận được phản hồi từ Gemini API.");
 
-        appState.aiChatHistories[prob.id][appState.aiChatHistories[prob.id].length - 1] = { role: "ai", text: replyText };
+        appState.aiChatHistories[prob.id][appState.aiChatHistories[prob.id].length - 1] = {
+          role: "ai",
+          modelUsed: result.model,
+          text: result.text
+        };
         renderAIChatHistory(prob);
       } catch (err) {
         appState.aiChatHistories[prob.id][appState.aiChatHistories[prob.id].length - 1] = {
           role: "ai",
-          text: `⚠️ **Lỗi kết nối Gemini API:** ${err.message}. Hãy kiểm tra lại API Key cá nhân trong phần Hồ sơ.`
+          text: `⚠️ **Lỗi kết nối Gemini API:** ${err.message}\n\nHệ thống đã tự động thử qua toàn bộ chuỗi dự phòng (\`${GEMINI_FALLBACK_MODELS.join(" → ")}\`). Hãy kiểm tra lại API Key cá nhân trong phần Hồ sơ học viên.`
         };
         renderAIChatHistory(prob);
+      } finally {
+        if (sendBtn) sendBtn.disabled = false;
       }
     }
 
@@ -3837,7 +3939,6 @@ Yêu cầu mới nhất của học sinh: ${userText}`;
     function createNewMockExamPaper(autoStart = false) {
       ensureExamPapersInitialized();
 
-      // Ma trận tổ hợp chuẩn 5 bài Sở GD&ĐT Thanh Hóa (không trùng chuyên đề giữa Bài 1 & Bài 2)
       const pickStrict = (filterFn, fallbackFilterFn, usedIds) => {
         let pool = appState.problems.filter(p => !usedIds.has(p.id) && filterFn(p));
         if (pool.length === 0 && fallbackFilterFn) {
@@ -3927,7 +4028,6 @@ Yêu cầu mới nhất của học sinh: ${userText}`;
       const paper = appState.examPapers.find(p => p.id === paperId);
       if (!paper) return;
 
-      // Reset session for fresh attempt if previously submitted or timer expired
       if (paper.isSubmitted || paper.remainingSeconds <= 0) {
         paper.remainingSeconds = 150 * 60;
         paper.scores = [0, 0, 0, 0, 0];
@@ -4072,7 +4172,6 @@ Yêu cầu mới nhất của học sinh: ${userText}`;
         setTimeout(() => examMonacoEditor.layout(), 50);
       }
 
-      // Render Statement Pane (Single Question or Full 5-Question Exam Sheet)
       const stmtEl = document.getElementById("exam-statement-content");
       if (appState.isExamFullSheetMode) {
         stmtEl.innerHTML = `
@@ -4209,7 +4308,6 @@ Yêu cầu mới nhất của học sinh: ${userText}`;
       const scaledScore = Number(((res.passedTests / 1000) * maxWeight).toFixed(2));
       paper.scores[idx] = scaledScore;
 
-      // Sync AC status with overall bank if 1000/1000 passed
       if (res.verdict === "AC" && !appState.progress.acProblems.includes(prob.id)) {
         appState.progress.acProblems.push(prob.id);
       }
@@ -4238,7 +4336,6 @@ Yêu cầu mới nhất của học sinh: ${userText}`;
         paper.codes[appState.activeExamQuestionIdx] = examMonacoEditor.getValue();
       }
 
-      // Auto-grade any ungraded questions that have user code written
       paper.problemIds.forEach((pid, idx) => {
         const prob = appState.problems.find(p => p.id === pid);
         const maxW = paper.weights[idx] || EXAM_WEIGHTS[idx];
@@ -4339,7 +4436,7 @@ Yêu cầu mới nhất của học sinh: ${userText}`;
     }
 
     /* =========================================================================
-       12. ADMIN STUDIO (PIN '290109' AUTHENTICATED)
+       12. ADMIN STUDIO (PIN '290109' AUTHENTICATED + AI PROBLEM GENERATOR)
        ========================================================================= */
     function handleAdminNavClick() {
       if (appState.isAdminUnlocked) {
@@ -4447,6 +4544,72 @@ Yêu cầu mới nhất của học sinh: ${userText}`;
       populateSelectOptions();
       updateProfileUI();
       showToast(`Đã sinh thêm bài biến thể ${newProb.code} (${topic.shortTitle}) + 1.000 test ẩn!`, "success");
+    }
+
+    async function adminGenerateAIProblem() {
+      const apiKey = (appState.profile.apiKey || "").trim();
+      if (!apiKey) {
+        showToast("Vui lòng gắn Gemini API Key cá nhân ở nút Hồ sơ góc trên bên phải trước khi dùng AI biên soạn đề!", "warning");
+        openProfileModal();
+        return;
+      }
+
+      const topicId = Number(document.getElementById("admin-gen-topic").value);
+      const topic = TOPICS.find(t => t.id === topicId) || TOPICS[0];
+      const btn = document.getElementById("admin-ai-gen-btn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "⏳ AI đang biên soạn...";
+      }
+
+      try {
+        const prompt = `Bạn là giáo viên ra đề thi HSG Tin học THPT tỉnh Thanh Hóa. Hãy sáng tác 1 bài toán lập trình thi đấu mới thuộc "${topic.title}".
+Trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc markdown \`\`\`json) theo đúng cấu trúc:
+{
+  "code": "MABAI_IN_HOA_6_KY_TU",
+  "title": "Tên bài tiếng Việt hấp dẫn",
+  "difficulty": "Vận dụng",
+  "statement": "Nội dung đề bài chi tiết bằng Markdown và công thức toán $...$, có mục ### Dữ liệu vào (MABAI.INP) và ### Kết quả (MABAI.OUT)",
+  "examples": [
+    { "input": "dữ liệu vào ví dụ 1", "output": "kết quả ví dụ 1", "explanation": "giải thích ngắn gọn" },
+    { "input": "dữ liệu vào ví dụ 2", "output": "kết quả ví dụ 2", "explanation": "giải thích ngắn gọn" }
+  ],
+  "keywords": ["long long", "freopen"]
+}`;
+
+        const res = await callGeminiWithFallback(prompt, apiKey);
+        const rawJson = res.text.replace(/```json\s*/gi, "").replace(/```/g, "").trim();
+        const parsed = JSON.parse(rawJson);
+
+        const cleanCode = (parsed.code || `AI${appState.problems.length + 1}`).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10) || `AI${appState.problems.length + 1}`;
+        const newProb = {
+          id: `AI_${Date.now()}`,
+          code: cleanCode,
+          topicId: topic.id,
+          difficulty: ["Cơ bản", "Vận dụng", "Vận dụng cao"].includes(parsed.difficulty) ? parsed.difficulty : "Vận dụng",
+          title: parsed.title || `Bài toán AI - ${topic.shortTitle}`,
+          statement: parsed.statement || "Đề bài được biên soạn bởi AI Coach.",
+          examples: Array.isArray(parsed.examples) && parsed.examples.length > 0
+            ? parsed.examples
+            : [{ input: "1", output: "1", explanation: "Ví dụ minh họa." }],
+          keywords: Array.isArray(parsed.keywords) && parsed.keywords.length > 0 ? parsed.keywords : ["long long", "freopen"],
+          timeLimit: "1.0s",
+          memoryLimit: "256MB"
+        };
+
+        appState.problems.push(newProb);
+        saveAppState();
+        populateSelectOptions();
+        updateProfileUI();
+        showToast(`AI (${res.model}) đã biên soạn xong bài ${newProb.code}: "${newProb.title}" + 1.000 test ẩn!`, "success");
+      } catch (err) {
+        showToast(`Lỗi AI biên soạn đề: ${err.message}`, "error");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "✨ AI Biên Soạn Đề Mới";
+        }
+      }
     }
 
     function adminChangePIN() {
@@ -4624,7 +4787,6 @@ Yêu cầu mới nhất của học sinh: ${userText}`;
       require.config({ paths: { vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs" } });
 
       require(["vs/editor/editor.main"], function () {
-        // High-contrast ThanhHoaEliteDark C++ Theme
         monaco.editor.defineTheme("ThanhHoaEliteDark", {
           base: "vs-dark",
           inherit: true,
@@ -4646,7 +4808,6 @@ Yêu cầu mới nhất của học sinh: ${userText}`;
           }
         });
 
-        // Register Clean C++17 STL Skeleton Autocomplete (NO pre-filled types or variable names)
         monaco.languages.registerCompletionItemProvider("cpp", {
           provideCompletionItems: function (model, position) {
             const word = model.getWordUntilPosition(position);
@@ -4780,7 +4941,6 @@ Yêu cầu mới nhất của học sinh: ${userText}`;
           suggestOnTriggerCharacters: true
         });
 
-        // Dedicated Exam Monaco Editor inside Unified 150-minute Exam Room
         const examContainer = document.getElementById("exam-monaco-container");
         if (examContainer) {
           examMonacoEditor = monaco.editor.create(examContainer, {
