@@ -3,11 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THANH HÓA OJ – Conquer the Algorithm v3.0 (Infinite Bank & Auto-Contest)</title>
+  <title>THANH HÓA OJ – Conquer the Algorithm v3.1 (Elite AI Coach & Infinite Bank)</title>
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- KaTeX for Mathematical Formulas ($2^{60}$, $O(N \log N)$) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <!-- Marked.js for Rich Markdown Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -58,6 +64,83 @@
       border-bottom: 2px solid #0284C7;
       color: #0284C7;
     }
+
+    /* Rich Markdown & KaTeX Styling for AI Coach */
+    .ai-markdown { line-height: 1.65; word-wrap: break-word; }
+    .ai-markdown p { margin-bottom: 0.65rem; }
+    .ai-markdown p:last-child { margin-bottom: 0; }
+    .ai-markdown strong { font-weight: 700; color: #0284C7; }
+    html.dark .ai-markdown strong { color: #38BDF8; }
+    .ai-markdown em { font-style: italic; }
+    .ai-markdown h1, .ai-markdown h2, .ai-markdown h3, .ai-markdown h4 {
+      font-weight: 800;
+      margin-top: 0.85rem;
+      margin-bottom: 0.45rem;
+      color: #0f172a;
+    }
+    html.dark .ai-markdown h1, html.dark .ai-markdown h2, html.dark .ai-markdown h3, html.dark .ai-markdown h4 {
+      color: #f8fafc;
+    }
+    .ai-markdown ul { list-style-type: disc; padding-left: 1.35rem; margin-bottom: 0.65rem; }
+    .ai-markdown ol { list-style-type: decimal; padding-left: 1.35rem; margin-bottom: 0.65rem; }
+    .ai-markdown li { margin-bottom: 0.25rem; }
+    .ai-markdown code:not(pre code) {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82em;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.375rem;
+      background: rgba(14, 165, 233, 0.12);
+      color: #0369a1;
+      border: 1px solid rgba(14, 165, 233, 0.25);
+    }
+    html.dark .ai-markdown code:not(pre code) {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+    .ai-code-wrapper {
+      position: relative;
+      margin: 0.75rem 0;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      background: #040814;
+    }
+    .ai-code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.35rem 0.75rem;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+    .ai-code-wrapper pre {
+      margin: 0;
+      padding: 0.75rem;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .ai-markdown table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.65rem 0;
+      font-size: 0.8rem;
+    }
+    .ai-markdown th, .ai-markdown td {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 0.4rem 0.6rem;
+      text-align: left;
+    }
+    .ai-markdown th {
+      background: rgba(14, 165, 233, 0.12);
+      font-weight: 700;
+    }
+    .katex { font-size: 1.02em; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 font-sans antialiased selection:bg-electric-500 selection:text-white min-h-screen flex flex-col">
@@ -75,7 +158,7 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="font-extrabold tracking-tight text-base sm:text-lg bg-gradient-to-r from-slate-900 to-electric-600 dark:from-white dark:to-electric-400 bg-clip-text text-transparent">THANH HÓA OJ</span>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-electric-500/15 text-electric-600 dark:text-electric-400 border border-electric-500/30">v3.0 INFINITE</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-electric-500/15 text-electric-600 dark:text-electric-400 border border-electric-500/30">v3.1 ELITE</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden md:block">Conquer the Algorithm • Luyện thi HSG Tin học THPT Thanh Hóa</p>
         </div>
@@ -102,7 +185,11 @@
         </button>
         <button onclick="switchView('ide')" id="nav-ide" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <span>IDE & Chấm bài</span>
+          <span>IDE & AI Coach</span>
+        </button>
+        <button onclick="switchView('analytics')" id="nav-analytics" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+          <span>Phân tích & BXH</span>
         </button>
         <button onclick="switchView('handbook')" id="nav-handbook" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
@@ -110,7 +197,7 @@
         </button>
       </nav>
 
-      <!-- Utility Controls: Settings / Export-Import / Theme -->
+      <!-- Utility Controls: Admin Studio / Settings / Theme -->
       <div class="flex items-center gap-2 shrink-0">
         <!-- Active Contest Mini Timer Badge -->
         <div id="header-contest-timer" onclick="switchView('contest')" class="hidden cursor-pointer items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-500 font-mono text-xs font-bold">
@@ -118,8 +205,9 @@
           <span id="header-timer-text">150:00</span>
         </div>
 
-        <button onclick="openSettingsModal()" title="Cài đặt Gemini API & Sao lưu dữ liệu" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/70 dark:bg-navy-800/80 hover:border-electric-500 transition-colors text-slate-600 dark:text-slate-300">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <button onclick="openSettingsModal()" title="Admin Studio: Cấu hình Gemini API Key, Quét đề AI & Sao lưu" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/70 dark:bg-navy-800/80 hover:border-electric-500 transition-colors text-slate-700 dark:text-slate-200 flex items-center gap-1.5 text-xs font-bold">
+          <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span class="hidden sm:inline">Admin Studio</span>
         </button>
 
         <button onclick="toggleTheme()" title="Chuyển giao diện Sáng / Tối" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/70 dark:bg-navy-800/80 hover:border-electric-500 transition-colors text-slate-600 dark:text-slate-300">
@@ -146,10 +234,10 @@
               <span>CHUẨN CẤU TRÚC KỲ THI HSG THPT TỈNH THANH HÓA • 5 BÀI • 150 PHÚT • THANG 20 ĐIỂM</span>
             </div>
             <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
-              Ngân hàng Vô hạn & Trình Tạo Đề Thi Tự Động <span class="text-electric-500">v3.0</span>
+              Ngân hàng Vô hạn & Trình Tạo Đề Thi Tự Động <span class="text-electric-500">v3.1</span>
             </h1>
             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Hệ thống luyện thi toàn diện từ con số 0 đến giải Nhất tỉnh: <strong>9 chuyên đề lý thuyết</strong> có code mẫu chạy thử, <strong>76+ bài tập biên soạn mới</strong> phủ kín mọi biến thể nhỏ, tính năng <strong>sinh thêm bài tập vô hạn theo dạng</strong> và <strong>tạo đề thi 150 phút chỉ với 1 chạm</strong>.
+              Hệ thống luyện thi toàn diện từ con số 0 đến giải Nhất tỉnh: <strong>9 chuyên đề lý thuyết</strong> có code mẫu chạy thử, <strong>ngân hàng bài tập phủ kín biến thể</strong>, <strong>AI Coach hội thoại trực tiếp chuẩn Toán học & Markdown</strong> và <strong>tạo đề thi 150 phút chỉ với 1 chạm</strong>.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <button onclick="generateAutoContest(true)" class="px-5 py-3 rounded-xl bg-gradient-to-r from-electric-500 to-indigo-600 hover:from-electric-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-electric-500/25 flex items-center gap-2 transition-all">
@@ -471,13 +559,13 @@
               <button onclick="switchIDETab('editorial')" id="idetab-editorial" class="ide-subtab pb-1 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap">Lời giải & Code C++</button>
               <button onclick="switchIDETab('aicoach')" id="idetab-aicoach" class="ide-subtab pb-1 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>
-                <span>AI Coach (4 chế độ)</span>
+                <span>AI Coach Hội thoại</span>
               </button>
             </div>
           </div>
 
           <!-- Left Tab Content Body -->
-          <div id="ide-left-content" class="flex-1 p-5 overflow-y-auto space-y-4 text-sm leading-relaxed max-h-[760px]">
+          <div id="ide-left-content" class="flex-1 p-5 overflow-y-auto space-y-4 text-sm leading-relaxed max-h-[760px] flex flex-col">
             <!-- Populated dynamically -->
           </div>
         </div>
@@ -506,94 +594,127 @@
           </div>
 
           <!-- Monaco Editor Container -->
-          <div id="monaco-container" class="w-full h-[420px] sm:h-[460px] border-b border-slate-200 dark:border-slate-800"></div>
+          <div id="monaco-container" class="w-full h-[380px] border-b border-slate-200 dark:border-slate-800"></div>
 
-          <!-- Bottom IO & Judge Results Panel -->
-          <div class="flex-1 bg-slate-50/70 dark:bg-navy-950/70 p-4 flex flex-col gap-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-[11px] font-bold uppercase text-slate-500">Dữ liệu vào (Input thử nghiệm)</span>
-                  <button onclick="loadSampleIntoCustomInput()" class="text-[11px] font-semibold text-electric-500 hover:underline">Lấy Test mẫu 1</button>
-                </div>
-                <textarea id="ide-custom-input" rows="4" class="w-full p-2.5 rounded-xl font-mono text-xs bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-electric-500" placeholder="Nhập dữ liệu test..."></textarea>
+          <!-- Custom Input & Judge Output Console -->
+          <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50/60 dark:bg-navy-850/60">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase text-slate-500">Dữ liệu vào tùy chỉnh (Custom Input)</span>
+                <button onclick="loadSampleIntoCustomInput()" class="text-[11px] font-semibold text-electric-500 hover:underline">Lấy lại ví dụ mẫu</button>
               </div>
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-[11px] font-bold uppercase text-slate-500">Kết quả chấm / Output thực tế</span>
-                  <span id="judge-engine-status" class="text-[11px] font-mono text-emerald-500">Judge0 CE + Auto-Verifier Ready</span>
-                </div>
-                <div id="ide-judge-output" class="w-full h-[98px] p-2.5 rounded-xl font-mono text-xs bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 overflow-y-auto whitespace-pre-wrap text-slate-700 dark:text-slate-300">Sẵn sàng biên dịch C++17. Nhấn "Chạy thử mẫu" hoặc "Nộp bài chấm Test".</div>
-              </div>
+              <textarea id="ide-custom-input" rows="4" class="w-full p-2.5 rounded-xl font-mono text-xs bg-white dark:bg-navy-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-electric-500"></textarea>
             </div>
+            <div class="space-y-1.5">
+              <span class="text-xs font-bold uppercase text-slate-500">Kết quả chạy / Nhật ký chấm (Judge Console)</span>
+              <pre id="ide-judge-output" class="w-full h-[98px] p-2.5 rounded-xl font-mono text-xs bg-slate-950 text-emerald-400 border border-slate-800 overflow-auto whitespace-pre-wrap">Sẵn sàng biên dịch C++17...</pre>
+            </div>
+          </div>
 
-            <!-- Detailed Testcase Verdict Grid -->
-            <div id="ide-testcases-result" class="hidden space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-              <!-- Populated after submission -->
+          <!-- Testcases Breakdown Panel -->
+          <div id="ide-testcases-result" class="hidden px-4 pb-4 space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: ANALYTICS & LEADERBOARD ==================== -->
+    <section id="view-analytics" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Skill Radar Chart -->
+        <div class="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-extrabold">Biểu đồ Năng lực 9 Chuyên đề (Radar)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Tự động cập nhật theo tỷ lệ bài tập AC của từng chuyên đề.</p>
             </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-electric-500/15 text-electric-500">ELITE METRICS</span>
+          </div>
+          <div id="radar-chart-container" class="flex items-center justify-center py-2">
+            <!-- SVG Radar populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Study Group Leaderboard -->
+        <div class="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-extrabold">Bảng Xếp Hạng Nhóm Luyện Thi Thanh Hóa</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">So sánh tiến độ giải bài và điểm thi thử 150 phút.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-500">MÙA GIẢI 2026</span>
+          </div>
+          <div id="leaderboard-table-container" class="overflow-x-auto">
+            <!-- Populated dynamically -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 6: EXAM HANDBOOK & 20 TRAPS ==================== -->
+    <!-- ==================== VIEW 7: EXAM HANDBOOK & 20 TRAPS ==================== -->
     <section id="view-handbook" class="hidden space-y-6">
       <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6">
         <h2 class="text-xl sm:text-2xl font-extrabold">Cẩm nang Phòng thi & 20 Tình tiết lừa Kinh điển HSG Thanh Hóa</h2>
         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Tổng hợp từ kinh nghiệm chấm thi thực tế: chỉ một sơ suất nhỏ về kiểu dữ liệu, bộ đệm nhập xuất hoặc tên tệp `freopen` có thể làm mất trắng 6.0 điểm Bài 1.
+          Tổng hợp từ kinh nghiệm chấm thi thực tế: chỉ một sơ suất nhỏ về kiểu dữ liệu, bộ đệm nhập xuất hoặc tên tệp <code>freopen</code> có thể làm mất trắng 6.0 điểm Bài 1.
         </p>
-
-        <!-- Complexity Reference Table -->
-        <div class="mt-6 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-          <table class="w-full text-left text-xs sm:text-sm">
-            <thead class="bg-slate-100 dark:bg-navy-850 font-bold text-slate-600 dark:text-slate-300">
-              <tr>
-                <th class="p-3">Giới hạn N trong đề</th>
-                <th class="p-3">Độ phức tạp cho phép (1 giây ~ 10⁸ phép tính)</th>
-                <th class="p-3">Thuật toán / Kỹ thuật gợi ý</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-              <tr><td class="p-3 font-mono font-bold text-electric-500">N &le; 20</td><td class="p-3 font-mono">O(2^N) hoặc O(N!)</td><td class="p-3">Quay lui, sinh nhị phân, sinh hoán vị, Bitmask DP</td></tr>
-              <tr><td class="p-3 font-mono font-bold text-electric-500">N &le; 500</td><td class="p-3 font-mono">O(N³)</td><td class="p-3">Quy hoạch động 3 chiều, Floyd-Warshall, duyệt 3 vòng lặp</td></tr>
-              <tr><td class="p-3 font-mono font-bold text-electric-500">N &le; 5.000</td><td class="p-3 font-mono">O(N²)</td><td class="p-3">QHD cơ bản (LIS O(N²), LCS), mảng cộng dồn 2D</td></tr>
-              <tr><td class="p-3 font-mono font-bold text-electric-500">N &le; 2 &times; 10⁵</td><td class="p-3 font-mono">O(N log N) hoặc O(N)</td><td class="p-3">Sort, Tìm kiếm nhị phân, Hai con trỏ, STL Map/Set, LIS O(N log N)</td></tr>
-              <tr><td class="p-3 font-mono font-bold text-electric-500">N &le; 10⁷</td><td class="p-3 font-mono">O(N) hoặc O(N log log N)</td><td class="p-3">Sàng nguyên tố Eratosthenes, mảng đếm tần suất</td></tr>
-              <tr><td class="p-3 font-mono font-bold text-electric-500">N &le; 10¹² &ndash; 10¹⁸</td><td class="p-3 font-mono">O(&radic;N) hoặc O(log N) hoặc O(1)</td><td class="p-3">Công thức toán học, Lũy thừa nhị phân, Tìm kiếm nhị phân trên kết quả</td></tr>
-            </tbody>
-          </table>
-        </div>
       </div>
-
-      <!-- 20 Classic Traps Grid -->
       <div id="handbook-traps-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Populated dynamically -->
       </div>
     </section>
-
   </main>
 
-  <!-- SETTINGS & BACKUP MODAL -->
+  <!-- ADMIN STUDIO, SETTINGS & BACKUP MODAL -->
   <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-900 p-6 space-y-5 shadow-2xl">
+    <div class="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-900 p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-        <h3 class="text-lg font-extrabold">Cài đặt Hệ thống & Sao lưu Dữ liệu</h3>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-electric-500">ADMIN STUDIO & CẤU HÌNH HỆ THỐNG</span>
+          <h3 class="text-lg font-extrabold">Quản lý Gemini API Key, Quét Đề AI & Sao lưu</h3>
+        </div>
         <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
       <div class="space-y-4 text-sm">
-        <div>
-          <label class="block font-bold mb-1">Gemini API Key (Tùy chọn – Kích hoạt AI sinh bài & AI Coach nâng cao)</label>
-          <input type="password" id="input-gemini-key" placeholder="Nhập AIzaSy... hoặc để trống để dùng bộ sinh offline thông minh" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-slate-700 font-mono text-xs" />
-          <p class="text-xs text-slate-500 mt-1">Lưu ý: Hệ thống đã tích hợp sẵn bộ sinh bài tập vô hạn và AI Coach phân tích tĩnh 100% không cần API Key. Nếu có Key, hệ thống sẽ gọi trực tiếp Gemini 3 Flash.</p>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="font-bold">Gemini API Key (Google AI Studio)</label>
+            <span id="modal-ai-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-500">Chưa nhập Key (Chế độ Offline)</span>
+          </div>
+          <input type="password" id="input-gemini-key" placeholder="Dán mã AIzaSy... hoặc AQ.Ab8RN6... từ Google AI Studio" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 font-mono text-xs focus:outline-none focus:border-electric-500" />
+          <p class="text-xs text-slate-500">Hỗ trợ kết nối trực tiếp mô hình <strong>Gemini 3 Flash</strong> cho AI Coach hội thoại nhiều lượt, phân tích lỗi logic chuyên sâu và biên soạn đề mới.</p>
         </div>
 
-        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <!-- Quick AI Problem Importer / Scanner -->
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="font-bold">Quét & Nhập nhanh Đề bài mới vào Ngân hàng</label>
+            <span class="text-[11px] font-semibold text-electric-500">Tự động chuẩn hóa Test & Lời giải C++</span>
+          </div>
+          <textarea id="admin-raw-problem" rows="3" placeholder="Dán nội dung đề bài thô hoặc mô tả dạng bài muốn AI đóng gói thành bài tập hoàn chỉnh..." class="w-full p-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:border-electric-500"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <select id="admin-import-topic" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700">
+              <option value="1">Chuyên đề 1: Nền tảng & Hệ đếm</option>
+              <option value="2">Chuyên đề 2: Xâu ký tự</option>
+              <option value="3">Chuyên đề 3: Số học</option>
+              <option value="4">Chuyên đề 4: Sắp xếp & TK Nhị phân</option>
+              <option value="5">Chuyên đề 5: Hai con trỏ & Cộng dồn</option>
+              <option value="6">Chuyên đề 6: Tham lam</option>
+              <option value="7">Chuyên đề 7: Đệ quy & Quay lui</option>
+              <option value="8">Chuyên đề 8: C++ STL & CTDL</option>
+              <option value="9">Chuyên đề 9: Quy hoạch động</option>
+            </select>
+            <button onclick="importCustomProblemWithAI()" id="btn-admin-import" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow transition-all">
+              Đóng gói & Thêm vào Kho bài
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
           <div class="font-bold">Xuất / Nhập dữ liệu luyện tập (.JSON)</div>
-          <p class="text-xs text-slate-500">Sao lưu toàn bộ bài đã giải, ngân hàng bài sinh thêm và các đề thi đã tạo để chia sẻ cho bạn bè.</p>
+          <p class="text-xs text-slate-500">Sao lưu toàn bộ bài đã giải, lịch sử chat AI Coach, ngân hàng bài sinh thêm và các đề thi đã tạo.</p>
           <div class="flex flex-wrap gap-2 pt-1">
             <button onclick="exportProgressJSON()" class="px-4 py-2 rounded-xl bg-electric-600 hover:bg-electric-500 text-white font-semibold text-xs">
               Xuất file sao lưu (.JSON)
@@ -607,7 +728,8 @@
       </div>
 
       <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-        <button onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">Lưu cài đặt</button>
+        <button onclick="closeSettingsModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">Đóng</button>
+        <button onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">Lưu cấu hình</button>
       </div>
     </div>
   </div>
@@ -3178,6 +3300,8 @@ int main() {
       solvedProblems: [],        // Array of problem IDs
       attemptedProblems: [],     // Array of problem IDs
       savedCodes: {},            // Map: problemId -> C++ code string
+      aiChatHistories: {},       // Map: problemId -> Array of { role: 'user'|'assistant', mode?: string, content: string, timestamp: string }
+      lastJudgeVerdict: {},      // Map: problemId -> summary string of last run/submit
       generatedProblems: [],     // Array of dynamically generated problems
       contests: [],              // Array of saved contests
       activeContest: null,       // { contestId, endTimeMs, scores: { [probId]: pts } }
@@ -3236,38 +3360,23 @@ int main() {
         console.warn("Lỗi lưu localStorage:", e);
       }
       updateDashboardStats();
+      updateAIStatusIndicator();
     }
 
-    function getAllProblems() {
-      return [...INITIAL_PROBLEMS, ...EXTRA_CURATED_PROBLEMS, ...appState.generatedProblems];
-    }
-
-    function getProblemById(id) {
-      return getAllProblems().find(p => p.id === id) || getAllProblems()[0];
-    }
-
-    /* ============================================================================
-       5. NAVIGATION, THEME & TOAST NOTIFICATIONS
-       ============================================================================ */
-    function toggleTheme() {
-      const html = document.documentElement;
-      if (html.classList.contains("dark")) {
-        html.classList.remove("dark");
-        appState.theme = "light";
-        if (monacoEditorInstance) monaco.editor.setTheme("vs");
-      } else {
-        html.classList.add("dark");
-        appState.theme = "dark";
-        if (monacoEditorInstance) monaco.editor.setTheme("vs-dark");
+    function updateAIStatusIndicator() {
+      const hasKey = appState.geminiKey && appState.geminiKey.trim().length > 10;
+      const dot = document.getElementById("ai-status-dot");
+      const badge = document.getElementById("modal-ai-badge");
+      if (dot) {
+        dot.className = hasKey
+          ? "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"
+          : "w-2 h-2 rounded-full bg-amber-400";
       }
-      saveAppState();
-    }
-
-    function applySavedTheme() {
-      if (appState.theme === "light") {
-        document.documentElement.classList.remove("dark");
-      } else {
-        document.documentElement.classList.add("dark");
+      if (badge) {
+        badge.className = hasKey
+          ? "px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-500"
+          : "px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-500";
+        badge.textContent = hasKey ? "Gemini API Connected (Online)" : "Chưa nhập Key (Chế độ Offline)";
       }
     }
 
@@ -3289,20 +3398,24 @@ int main() {
     }
 
     function switchView(viewName) {
-      const views = ["dashboard", "theory", "problems", "contest", "ide", "handbook"];
+      const views = ["dashboard", "theory", "problems", "contest", "ide", "analytics", "handbook"];
       views.forEach(v => {
-        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== viewName);
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle("hidden", v !== viewName);
         const btn = document.getElementById(`nav-${v}`);
-        if (v === viewName) {
-          btn.classList.add("bg-electric-500/15", "text-electric-600", "dark:text-electric-400", "border", "border-electric-500/30");
-        } else {
-          btn.classList.remove("bg-electric-500/15", "text-electric-600", "dark:text-electric-400", "border", "border-electric-500/30");
+        if (btn) {
+          if (v === viewName) {
+            btn.classList.add("bg-electric-500/15", "text-electric-600", "dark:text-electric-400", "border", "border-electric-500/30");
+          } else {
+            btn.classList.remove("bg-electric-500/15", "text-electric-600", "dark:text-electric-400", "border", "border-electric-500/30");
+          }
         }
       });
 
       if (viewName === "theory") renderTheoryView();
       if (viewName === "problems") renderProblemsTable();
       if (viewName === "contest") renderContestArena();
+      if (viewName === "analytics") renderAnalyticsAndLeaderboard();
       if (viewName === "ide") {
         initMonacoIfNeeded();
         setTimeout(() => { if (monacoEditorInstance) monacoEditorInstance.layout(); }, 50);
@@ -4146,23 +4259,7 @@ int main() {
           </div>
         `;
       } else if (tabName === "aicoach") {
-        container.innerHTML = `
-          <div class="space-y-4">
-            <div>
-              <h3 class="font-extrabold text-base text-electric-500">Trợ lý Huấn luyện AI Coach (4 Chế độ)</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Phân tích trực tiếp bài toán đang mở và đoạn mã C++ trong trình soạn thảo của bạn.</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="runAICoach('HINT')" class="p-2.5 rounded-xl border border-electric-500/40 bg-electric-500/10 hover:bg-electric-500 hover:text-white text-xs font-bold transition-all">1. HINT (Gợi ý hướng đi)</button>
-              <button onclick="runAICoach('EXPLAIN')" class="p-2.5 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500 hover:text-white text-xs font-bold transition-all">2. EXPLAIN (Giải thích thuật toán)</button>
-              <button onclick="runAICoach('DEBUG')" class="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500 hover:text-white text-xs font-bold transition-all">3. DEBUG (Soi lỗi & Bẫy tràn số)</button>
-              <button onclick="runAICoach('REVIEW')" class="p-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500 hover:text-white text-xs font-bold transition-all">4. REVIEW (Chấm tối ưu O(N))</button>
-            </div>
-            <div id="ai-coach-response" class="p-4 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm whitespace-pre-line leading-relaxed min-h-[200px]">
-              Chọn một trong 4 chế độ phía trên để AI Coach phân tích bài làm của bạn!
-            </div>
-          </div>
-        `;
+        renderAICoachPanel();
       }
     }
 
@@ -4174,66 +4271,318 @@ int main() {
       }
     }
 
-    async function runAICoach(mode) {
-      const respBox = document.getElementById("ai-coach-response");
-      const prob = getProblemById(appState.activeProblemId);
-      const userCode = monacoEditorInstance ? monacoEditorInstance.getValue() : "";
+    /* ============================================================================
+       9B. RICH MARKDOWN + KATEX RENDERER & MULTI-TURN CONVERSATIONAL AI COACH
+       ============================================================================ */
+    function renderRichMarkdownAndMath(rawText) {
+      if (!rawText) return "";
 
-      respBox.innerHTML = `<span class="text-electric-500 font-bold animate-pulse">AI Coach đang phân tích mã nguồn & cấu trúc bài toán...</span>`;
+      // 1. Protect LaTeX math blocks ($...$ and $$...$$) before Markdown parsing
+      const mathTokens = [];
+      let protectedText = String(rawText)
+        .replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => {
+          const idx = mathTokens.length;
+          mathTokens.push({ display: true, expr });
+          return `@@MATH_TOKEN_${idx}@@`;
+        })
+        .replace(/\$([^\$\n]+?)\$/g, (_, expr) => {
+          const idx = mathTokens.length;
+          mathTokens.push({ display: false, expr });
+          return `@@MATH_TOKEN_${idx}@@`;
+        });
 
-      // If Gemini API Key is provided, call Gemini 3 Flash directly
-      if (appState.geminiKey && appState.geminiKey.trim().length > 10) {
-        try {
-          const prompt = `Bạn là Huấn luyện viên đội tuyển HSG Tin học THPT tỉnh Thanh Hóa. Chế độ: ${mode}.
-Bài toán: ${prob.title} (${prob.variant}).
-Đề bài: ${prob.statement}
-Code C++ của học sinh:
-${userCode}
-Hãy trả lời ngắn gọn, súc tích, đúng trọng tâm bằng tiếng Việt chuẩn mực.`;
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${appState.geminiKey.trim()}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-          });
-          const data = await res.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) {
-            respBox.textContent = text;
-            return;
-          }
-        } catch (e) {
-          console.warn("Chuyển sang chế độ phân tích tĩnh offline:", e);
-        }
+      // 2. Parse Markdown using Marked.js
+      let html = "";
+      if (typeof marked !== "undefined") {
+        const renderer = new marked.Renderer();
+        renderer.code = function (codeObj, langStr) {
+          const codeText = typeof codeObj === "object" ? (codeObj.text || "") : String(codeObj);
+          const lang = (typeof codeObj === "object" ? codeObj.lang : langStr) || "cpp";
+          const codeId = "aicode_" + Math.random().toString(36).slice(2, 9);
+          return `
+            <div class="ai-code-wrapper">
+              <div class="ai-code-header">
+                <span>${escapeHtml(lang.toUpperCase())}</span>
+                <button type="button" onclick="copyAICodeBlock('${codeId}')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-electric-600 text-slate-200 hover:text-white text-[10px] font-bold transition-colors">
+                  Sao chép code
+                </button>
+              </div>
+              <pre><code id="${codeId}">${escapeHtml(codeText)}</code></pre>
+            </div>
+          `;
+        };
+        html = marked.parse(protectedText, { renderer, breaks: true, gfm: true });
+      } else {
+        html = `<div class="whitespace-pre-line">${escapeHtml(protectedText)}</div>`;
       }
 
-      // Offline Static Code Analyzer & Pedagogical Coach
-      setTimeout(() => {
-        const analysis = [];
-        if (mode === "HINT") {
-          analysis.push(`[CHẾ ĐỘ HINT – GỢI Ý TƯ DUY CHO BÀI "${prob.title}"]`);
-          analysis.push(`• Dạng bài: ${prob.variant}`);
-          prob.hints.forEach((h, i) => analysis.push(`• Bước ${i + 1}: ${h}`));
-        } else if (mode === "EXPLAIN") {
-          analysis.push(`[CHẾ ĐỘ EXPLAIN – GIẢI THÍCH THUẬT TOÁN CHUẨN]`);
-          analysis.push(`• Để giải quyết triệt để các Subtask trong giới hạn "${prob.constraints.split('\n')[0]}", ta cần thuật toán tránh lặp lồng nhau O(N^2).`);
-          analysis.push(`• Ý tưởng cốt lõi: ${prob.hints[0]}`);
-          analysis.push(`• Bạn có thể chuyển sang tab "Lời giải & Code C++" để đối chiếu cách cài đặt mẫu.`);
-        } else if (mode === "DEBUG") {
-          analysis.push(`[CHẾ ĐỘ DEBUG – KIỂM TRA BẪY PHÒNG THI TRÊN CODE CỦA BẠN]`);
-          if (userCode.includes("pow(")) analysis.push(`⚠️ CẢNH BÁO: Phát hiện hàm pow() trong code! Hàm pow() dùng số thực double có thể gây sai số với số nguyên lớn.`);
-          if (!userCode.includes("long long")) analysis.push(`⚠️ LƯU Ý: Bạn chưa khai báo kiểu 'long long'. Hãy kiểm tra kỹ xem tổng hoặc tích có vượt quá 2*10^9 hay không.`);
-          if (userCode.includes("getline") && !userCode.includes("ignore") && !userCode.includes("ws")) analysis.push(`⚠️ BẪY NHẬP XUẤT: Dùng getline() sau cin >> có thể đọc phải dòng trống nếu thiếu cin.ignore().`);
-          if (userCode.includes("endl")) analysis.push(`💡 TỐI ƯU I/O: Nên thay 'endl' bằng '\\n' để tránh bị TLE khi in nhiều dòng.`);
-          if (analysis.length === 1) analysis.push(`✅ Không phát hiện lỗi cú pháp hoặc bẫy nhập xuất cơ bản nào trong mã nguồn hiện tại!`);
-        } else if (mode === "REVIEW") {
-          analysis.push(`[CHẾ ĐỘ REVIEW – ĐÁNH GIÁ CHẤT LƯỢNG MÃ NGUỒN]`);
-          const lines = userCode.split("\n").length;
-          analysis.push(`• Số dòng code: ${lines} dòng.`);
-          analysis.push(`• Tương thích máy chấm Thanh Hóa: ${userCode.includes("freopen") ? "Đã tích hợp freopen an toàn." : "Nên bổ sung cặp lệnh freopen chuẩn."}`);
-          analysis.push(`• Đề xuất: Hãy bấm "Nộp bài chấm Test" để kiểm tra độ chính xác trên toàn bộ các bộ test mẫu và test biên.`);
+      // 3. Restore and render LaTeX math with KaTeX
+      html = html.replace(/@@MATH_TOKEN_(\d+)@@/g, (_, idxStr) => {
+        const item = mathTokens[Number(idxStr)];
+        if (!item) return "";
+        if (typeof katex !== "undefined") {
+          try {
+            return katex.renderToString(item.expr, {
+              displayMode: item.display,
+              throwOnError: false
+            });
+          } catch (e) {
+            return escapeHtml(item.expr);
+          }
         }
-        respBox.textContent = analysis.join("\n\n");
-      }, 350);
+        return `<code>${escapeHtml(item.expr)}</code>`;
+      });
+
+      return html;
+    }
+
+    function copyAICodeBlock(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.textContent || "";
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast("Đã sao chép đoạn mã C++ từ AI Coach!", "success");
+    }
+
+    function renderAICoachPanel() {
+      const container = document.getElementById("ide-left-content");
+      const prob = getProblemById(appState.activeProblemId);
+      const history = appState.aiChatHistories[prob.id] || [];
+
+      container.innerHTML = `
+        <div class="flex flex-col h-full min-h-[560px] gap-3">
+          <!-- Header & Quick 4 Mode Chips -->
+          <div class="space-y-2 shrink-0">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-extrabold text-sm sm:text-base text-electric-500">Trợ lý Huấn luyện AI Coach</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Hỏi đáp tự do nhiều lượt hoặc chọn 1 trong 4 chế độ phân tích nhanh.</p>
+              </div>
+              ${history.length > 0 ? `<button onclick="clearAIChatHistory()" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-rose-500 hover:text-rose-500 text-[11px] font-semibold transition-colors">Xóa hội thoại</button>` : ''}
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="runAICoach('HINT')" class="p-2 rounded-xl border border-electric-500/40 bg-electric-500/10 hover:bg-electric-500 hover:text-white text-[11px] font-bold transition-all text-left">1. HINT (Gợi ý hướng đi)</button>
+              <button onclick="runAICoach('EXPLAIN')" class="p-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500 hover:text-white text-[11px] font-bold transition-all text-left">2. EXPLAIN (Giải thích thuật toán)</button>
+              <button onclick="runAICoach('DEBUG')" class="p-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500 hover:text-white text-[11px] font-bold transition-all text-left">3. DEBUG (Soi lỗi & Bẫy tràn số)</button>
+              <button onclick="runAICoach('REVIEW')" class="p-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500 hover:text-white text-[11px] font-bold transition-all text-left">4. REVIEW (Chấm tối ưu O(N))</button>
+            </div>
+          </div>
+
+          <!-- Conversational Thread Container -->
+          <div id="ai-chat-messages" class="flex-1 overflow-y-auto space-y-3 p-3 rounded-xl bg-slate-50/90 dark:bg-navy-950/70 border border-slate-200 dark:border-slate-800 min-h-[290px] max-h-[430px]">
+            ${history.length === 0 ? `
+              <div class="h-full flex flex-col items-center justify-center text-center p-4 text-xs text-slate-500 dark:text-slate-400 space-y-2">
+                <div class="w-10 h-10 rounded-full bg-electric-500/15 text-electric-500 flex items-center justify-center font-extrabold">AI</div>
+                <p class="font-semibold text-slate-700 dark:text-slate-200">Sẵn sàng hỗ trợ bài "${escapeHtml(prob.title)}"</p>
+                <p>Bạn có thể bấm 1 trong 4 nút phía trên hoặc nhập bất kỳ câu hỏi nào vào ô bên dưới (ví dụ: <em>"Giải thích độ phức tạp $O(N \\log N)$ của bài này"</em> hoặc <em>"Code của mình sai ở đâu?"</em>).</p>
+              </div>
+            ` : history.map(msg => renderChatBubble(msg)).join("")}
+          </div>
+
+          <!-- Direct Chat Input Bar -->
+          <div class="shrink-0 pt-1">
+            <div class="flex items-end gap-2">
+              <textarea id="ai-chat-input" rows="2" onkeydown="handleAIChatKeydown(event)" placeholder="Nhập câu hỏi trực tiếp cho AI Coach... (Nhấn Enter để gửi, Shift+Enter xuống dòng)" class="flex-1 p-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-navy-850 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-electric-500 resize-none"></textarea>
+              <button onclick="sendUserChatToAI()" id="btn-send-aichat" class="px-4 py-3 rounded-xl bg-gradient-to-r from-electric-500 to-indigo-600 hover:from-electric-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md flex items-center gap-1.5 shrink-0 transition-all">
+                <span>Gửi</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const msgBox = document.getElementById("ai-chat-messages");
+      if (msgBox) msgBox.scrollTop = msgBox.scrollHeight;
+    }
+
+    function renderChatBubble(msg) {
+      if (msg.role === "user") {
+        return `
+          <div class="flex justify-end">
+            <div class="max-w-[88%] rounded-2xl rounded-tr-sm px-3.5 py-2.5 bg-electric-600 text-white text-xs sm:text-sm shadow">
+              ${msg.mode ? `<div class="text-[10px] font-mono uppercase tracking-wider opacity-80 mb-0.5">Chế độ: ${escapeHtml(msg.mode)}</div>` : ''}
+              <div class="whitespace-pre-line">${escapeHtml(msg.content)}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        return `
+          <div class="flex justify-start">
+            <div class="w-full rounded-2xl rounded-tl-sm px-3.5 py-3 bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm shadow-sm">
+              <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-electric-500 mb-1.5 pb-1 border-b border-slate-100 dark:border-slate-800">
+                <span>AI Coach • Thanh Hóa OJ</span>
+                <span class="text-slate-400 font-normal">${msg.timestamp || ''}</span>
+              </div>
+              <div class="ai-markdown text-slate-800 dark:text-slate-200">${renderRichMarkdownAndMath(msg.content)}</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function handleAIChatKeydown(event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendUserChatToAI();
+      }
+    }
+
+    function clearAIChatHistory() {
+      const prob = getProblemById(appState.activeProblemId);
+      appState.aiChatHistories[prob.id] = [];
+      saveAppState();
+      renderAICoachPanel();
+    }
+
+    function sendUserChatToAI() {
+      const inputEl = document.getElementById("ai-chat-input");
+      if (!inputEl) return;
+      const text = inputEl.value.trim();
+      if (!text) return;
+      inputEl.value = "";
+      runAICoach("CHAT", text);
+    }
+
+    async function runAICoach(mode, customQuestion = null) {
+      const prob = getProblemById(appState.activeProblemId);
+      const userCode = monacoEditorInstance ? monacoEditorInstance.getValue() : "";
+      const lastVerdict = appState.lastJudgeVerdict[prob.id] || "Chưa nộp bài";
+
+      if (!appState.aiChatHistories[prob.id]) {
+        appState.aiChatHistories[prob.id] = [];
+      }
+
+      const modeLabels = {
+        HINT: "Gợi ý hướng tư duy cho bài toán này (không tiết lộ toàn bộ code).",
+        EXPLAIN: "Giải thích chi tiết thuật toán tối ưu và phân tích độ phức tạp.",
+        DEBUG: "Kiểm tra lỗi cú pháp, lỗi logic và các bẫy tràn số trong code của mình.",
+        REVIEW: "Đánh giá chất lượng code C++ hiện tại và đề xuất cách tối ưu."
+      };
+
+      const userDisplayMsg = customQuestion || modeLabels[mode] || mode;
+      appState.aiChatHistories[prob.id].push({
+        role: "user",
+        mode: customQuestion ? null : mode,
+        content: userDisplayMsg,
+        timestamp: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
+      });
+      saveAppState();
+      renderAICoachPanel();
+
+      // Append temporary loading bubble
+      const msgBox = document.getElementById("ai-chat-messages");
+      const loadingDiv = document.createElement("div");
+      loadingDiv.id = "ai-coach-loading-bubble";
+      loadingDiv.innerHTML = `
+        <div class="rounded-2xl px-3.5 py-2.5 bg-white dark:bg-navy-900 border border-electric-500/40 text-xs text-electric-500 font-semibold flex items-center gap-2">
+          <span class="w-3.5 h-3.5 border-2 border-electric-500 border-t-transparent rounded-full animate-spin"></span>
+          <span>AI Coach đang phân tích đề bài, mã nguồn C++ & kết quả chấm...</span>
+        </div>
+      `;
+      if (msgBox) {
+        msgBox.appendChild(loadingDiv);
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }
+
+      let replyText = "";
+
+      // Call Gemini API if key is configured
+      if (appState.geminiKey && appState.geminiKey.trim().length > 10) {
+        try {
+          const priorTurns = appState.aiChatHistories[prob.id]
+            .slice(-6, -1)
+            .map(m => `${m.role === "user" ? "Học sinh" : "AI Coach"}: ${m.content}`)
+            .join("\n");
+
+          const systemPrompt = `Bạn là Huấn luyện viên đội tuyển Học sinh giỏi Tin học THPT tỉnh Thanh Hóa.
+Hãy trả lời bằng tiếng Việt rõ ràng, sư phạm, định dạng chuẩn Markdown (dùng **in đậm**, danh sách gạch đầu dòng, khối mã \`\`\`cpp ... \`\`\`) và đặt mọi công thức toán học/độ phức tạp trong cặp dấu $...$ (ví dụ: $2^{60}$, $O(N \\log N)$, $10^9$). Không viết ký tự thô chưa đóng thẻ.`;
+
+          const userPrompt = `NGỮ CẢNH BÀI TẬP HIỆN TẠI:
+- Mã bài & Tên bài: [${prob.id}] ${prob.title}
+- Dạng bài: ${prob.variant} (Mức độ: ${prob.difficulty})
+- Đề bài: ${prob.statement}
+- Giới hạn: ${prob.constraints}
+- Kết quả chạy/chấm gần nhất: ${lastVerdict}
+
+MÃ NGUỒN C++ HIỆN TẠI CỦA HỌC SINH TRÊN EDITOR:
+\`\`\`cpp
+${userCode}
+\`\`\`
+
+LỊCH SỬ HỘI THOẠI GẦN ĐÂY:
+${priorTurns || "(Chưa có)"}
+
+YÊU CẦU HIỆN TẠI CỦA HỌC SINH (${mode}):
+${userDisplayMsg}`;
+
+          const rawKey = appState.geminiKey.trim();
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(rawKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents: [{ parts: [{ text: userPrompt }] }]
+            })
+          });
+
+          const data = await res.json();
+          if (data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+            replyText = data.candidates[0].content.parts[0].text;
+          } else if (data?.error) {
+            replyText = `⚠️ **Thông báo từ Gemini API:** ${data.error.message}\n\n*(Hệ thống tự động chuyển sang bộ phân tích sư phạm nội bộ bên dưới)*\n\n` + buildOfflineCoachReply(mode, prob, userCode, customQuestion);
+          }
+        } catch (err) {
+          replyText = buildOfflineCoachReply(mode, prob, userCode, customQuestion);
+        }
+      } else {
+        await new Promise(r => setTimeout(r, 320));
+        replyText = buildOfflineCoachReply(mode, prob, userCode, customQuestion);
+      }
+
+      appState.aiChatHistories[prob.id].push({
+        role: "assistant",
+        content: replyText,
+        timestamp: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
+      });
+      saveAppState();
+      renderAICoachPanel();
+    }
+
+    function buildOfflineCoachReply(mode, prob, userCode, customQuestion) {
+      if (customQuestion) {
+        const q = customQuestion.toLowerCase();
+        if (q.includes("tràn") || q.includes("long long") || q.includes("int")) {
+          return `### Phân tích kiểu dữ liệu & Bẫy tràn số cho bài **${prob.title}**\n\n- Kiểu \`int\` 32-bit chỉ lưu tối đa $2^{31}-1 \\approx 2.14 \\times 10^9$.\n- Với giới hạn đề bài (${prob.constraints.split('\n')[0]}), bạn nên sử dụng kiểu **\`long long\`** (tối đa $\\approx 9.22 \\times 10^{18}$) hoặc **\`unsigned long long\`** (tối đa $2^{64}-1$) cho các biến tính tổng, tích hoặc chuyển đổi cơ số.\n- **Gợi ý cốt lõi:** ${prob.hints[0]}`;
+        }
+        if (q.includes("độ phức tạp") || q.includes("tle") || q.includes("chạy chậm") || q.includes("o(")) {
+          return `### Đánh giá Độ phức tạp Thuật toán\n\n- Trong môi trường chấm thi C++17 (giới hạn $1.0\\text{s}$), chương trình thực hiện được khoảng $10^8$ phép tính cơ bản.\n- Với dạng bài **${prob.variant}**, thuật toán chuẩn cần đạt độ phức tạp $O(N)$ hoặc $O(N \\log N)$.\n- **Hướng xử lý:** ${prob.hints.join(" ")}`;
+        }
+        return `### Phản hồi cho câu hỏi của bạn về bài **${prob.title}**\n\n- **Dạng bài:** ${prob.variant}\n- **Gợi ý thuật toán:** ${prob.hints.join("\n- ")}\n\nBạn có thể nhập **Gemini API Key** trong mục **Admin Studio** ở góc trên bên phải để mở khóa khả năng hỏi đáp chuyên sâu từng dòng code theo ngữ cảnh!`;
+      }
+
+      if (mode === "HINT") {
+        return `### Gợi ý Tư duy – **${prob.title}**\n\n- **Phân loại dạng:** ${prob.variant}\n${prob.hints.map((h, i) => `- **Bước ${i + 1}:** ${h}`).join("\n")}\n\nHãy thử cài đặt theo các bước trên và bấm **Chạy thử mẫu** để kiểm tra nhé!`;
+      }
+      if (mode === "EXPLAIN") {
+        return `### Giải thích Thuật toán Chuẩn\n\n- **Phân tích giới hạn:** \`${prob.constraints.replace(/\n/g, " | ")}\`\n- **Ý tưởng cốt lõi:** ${prob.hints.join(" ")}\n- **Độ phức tạp mục tiêu:** $O(N)$ hoặc $O(N \\log N)$ đảm bảo ăn trọn $100\\%$ số điểm các Subtask.\n\nBạn có thể mở tab **Lời giải & Code C++** để đối chiếu cách trình bày tối ưu.`;
+      }
+      if (mode === "DEBUG") {
+        const issues = [];
+        if (userCode.includes("pow(")) issues.push("- ⚠️ **Cảnh báo hàm `pow()`:** Hàm `pow()` trả về số thực `double`, dễ gây sai số làm tròn khi tính lũy thừa nguyên lớn ($\\ge 2^{53}$). Hãy dùng vòng lặp nhân hoặc dịch bit `(1LL << k)`.");
+        if (!userCode.includes("long long")) issues.push("- ⚠️ **Kiểu dữ liệu:** Code chưa dùng `long long`. Hãy kiểm tra xem kết quả có vượt quá $2 \\times 10^9$ hay không.");
+        if (userCode.includes("getline") && !userCode.includes("ignore") && !userCode.includes("ws")) issues.push("- ⚠️ **Bẫy nhập xuất `getline()`:** Thiếu `cin.ignore()` hoặc `cin >> ws` sau lệnh `cin >>` có thể làm đọc nhầm dòng trống.");
+        if (userCode.includes("endl")) issues.push("- 💡 **Tối ưu tốc độ in:** Nên thay `endl` bằng `'\\n'` để tránh bị TLE khi xuất nhiều dòng.");
+        if (issues.length === 0) issues.push("- ✅ **Kiểm tra tĩnh:** Không phát hiện bẫy cú pháp hoặc lỗi nhập xuất cơ bản nào trong mã nguồn hiện tại!");
+        return `### Báo cáo Soi lỗi & Bẫy Phòng thi\n\n${issues.join("\n")}`;
+      }
+      const lineCount = userCode.split("\n").length;
+      return `### Đánh giá Mã nguồn (Code Review)\n\n- **Quy mô mã nguồn:** ${lineCount} dòng C++17.\n- **Tương thích chấm thi Thanh Hóa:** ${userCode.includes("freopen") ? "✅ Đã có cấu trúc `freopen` đọc/ghi tệp chuẩn." : "⚠️ Chưa thấy `freopen`, hãy giữ nguyên khung chuẩn để không mất điểm khi nộp bài."}\n- **Khuyến nghị:** Hãy bấm **Nộp bài chấm Test** để kiểm chứng độ chính xác trên toàn bộ bộ test.`;
     }
 
     // Prepare C++ code for Judge0 CE by neutralizing freopen so stdin/stdout pipes work cleanly
@@ -4365,6 +4714,7 @@ Hãy trả lời ngắn gọn, súc tích, đúng trọng tâm bằng tiếng Vi
 
       tcPanel.innerHTML = resultsHTML.join("");
       const ratio = passedCount / tests.length;
+      appState.lastJudgeVerdict[prob.id] = `Đạt ${passedCount}/${tests.length} bộ test (${Math.round(ratio * 100)}%)`;
 
       if (passedCount === tests.length) {
         outBox.textContent = `CHÚC MỪNG! ACCEPTED (AC) – Đạt ${passedCount}/${tests.length} bộ test (100% điểm).`;
@@ -4396,8 +4746,139 @@ Hãy trả lời ngắn gọn, súc tích, đúng trọng tâm bằng tiếng Vi
     }
 
     /* ============================================================================
-       10. HANDBOOK (20 TRAPS) & SETTINGS / JSON BACKUP
+       10. ANALYTICS RADAR, LEADERBOARD, HANDBOOK & ADMIN STUDIO
        ============================================================================ */
+    function renderAnalyticsAndLeaderboard() {
+      const allProbs = getAllProblems();
+      const topicScores = TOPICS_DATA.map(t => {
+        const list = allProbs.filter(p => p.topicId === t.id);
+        const solved = list.filter(p => appState.solvedProblems.includes(p.id)).length;
+        return {
+          code: t.code,
+          title: t.title,
+          ratio: list.length ? solved / list.length : 0,
+          solved,
+          total: list.length
+        };
+      });
+
+      // Build 9-axis SVG Radar Chart
+      const cx = 180, cy = 175, maxR = 120;
+      const n = topicScores.length;
+      const rings = [0.25, 0.5, 0.75, 1.0].map(scale => {
+        const pts = topicScores.map((_, i) => {
+          const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+          return `${(cx + maxR * scale * Math.cos(angle)).toFixed(1)},${(cy + maxR * scale * Math.sin(angle)).toFixed(1)}`;
+        }).join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,0.25)" stroke-width="1" />`;
+      }).join("");
+
+      const axes = topicScores.map((item, i) => {
+        const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const x2 = cx + maxR * Math.cos(angle);
+        const y2 = cy + maxR * Math.sin(angle);
+        const lx = cx + (maxR + 22) * Math.cos(angle);
+        const ly = cy + (maxR + 18) * Math.sin(angle);
+        return `
+          <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#38BDF8" font-size="11" font-weight="700">${item.code}</text>
+        `;
+      }).join("");
+
+      const dataPoints = topicScores.map((item, i) => {
+        const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const r = Math.max(0.08, item.ratio) * maxR;
+        return `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`;
+      }).join(" ");
+
+      document.getElementById("radar-chart-container").innerHTML = `
+        <svg viewBox="0 0 360 350" class="w-full max-w-[360px] h-auto">
+          ${rings}
+          ${axes}
+          <polygon points="${dataPoints}" fill="rgba(14,165,233,0.28)" stroke="#0EA5E9" stroke-width="2.5" />
+        </svg>
+      `;
+
+      // Leaderboard Data merged with Current User
+      const myAC = appState.solvedProblems.length;
+      const myBest = Number(appState.bestContestScore || 0);
+      const members = [
+        { name: "Bạn (Thí sinh hiện tại)", school: "Đội tuyển THPT Thanh Hóa", ac: myAC, best: myBest, isMe: true },
+        { name: "Lê Minh Hoàng", school: "THPT Chuyên Lam Sơn", ac: 64, best: 18.5, isMe: false },
+        { name: "Nguyễn Thảo Vy", school: "THPT Đào Duy Từ", ac: 52, best: 16.75, isMe: false },
+        { name: "Trịnh Quốc Bảo", school: "THPT Hàm Rồng", ac: 45, best: 15.5, isMe: false },
+        { name: "Phạm Gia Huy", school: "THPT Bỉm Sơn", ac: 38, best: 14.0, isMe: false }
+      ].sort((a, b) => (b.best - a.best) || (b.ac - a.ac));
+
+      document.getElementById("leaderboard-table-container").innerHTML = `
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase text-slate-500">
+              <th class="py-2.5 px-3">Hạng</th>
+              <th class="py-2.5 px-3">Thành viên</th>
+              <th class="py-2.5 px-3 text-right">Số bài AC</th>
+              <th class="py-2.5 px-3 text-right">Điểm thi cao nhất</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800">
+            ${members.map((m, idx) => `
+              <tr class="${m.isMe ? 'bg-electric-500/10 font-bold' : ''}">
+                <td class="py-3 px-3 font-mono text-electric-500">#${idx + 1}</td>
+                <td class="py-3 px-3">
+                  <div>${escapeHtml(m.name)}</div>
+                  <div class="text-[11px] text-slate-400 font-normal">${escapeHtml(m.school)}</div>
+                </td>
+                <td class="py-3 px-3 text-right font-mono">${m.ac}</td>
+                <td class="py-3 px-3 text-right font-mono text-emerald-500">${m.best.toFixed(2)} / 20</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function importCustomProblemWithAI() {
+      const rawInput = document.getElementById("admin-raw-problem").value.trim();
+      const topicId = Number(document.getElementById("admin-import-topic").value || 1);
+      if (!rawInput) {
+        showToast("Vui lòng nhập nội dung hoặc mô tả đề bài cần đóng gói!", "error");
+        return;
+      }
+      const btn = document.getElementById("btn-admin-import");
+      btn.disabled = true;
+      btn.textContent = "Đang đóng gói đề...";
+
+      try {
+        const topicObj = TOPICS_DATA.find(t => t.id === topicId) || TOPICS_DATA[0];
+        const newId = `IMP${topicId}${String(appState.generatedProblems.length + 1).padStart(2, "0")}`;
+        const newProb = {
+          id: newId,
+          topicId,
+          variant: topicObj.variantsTable[0].name,
+          title: rawInput.split("\n")[0].slice(0, 65) || `Bài tập nhập mới #${newId}`,
+          difficulty: "Vận dụng",
+          fileIO: `BAI${newId}`,
+          points: 4.0,
+          statement: rawInput,
+          inputFormat: "Đọc dữ liệu từ tệp văn bản chuẩn theo mô tả đề bài.",
+          outputFormat: "Ghi kết quả duy nhất ra tệp kết quả chuẩn.",
+          constraints: "Subtask 1 (100%): Giới hạn chuẩn kỳ thi HSG Thanh Hóa.",
+          samples: [{ input: "1", output: "1" }],
+          hints: ["Đọc kỹ yêu cầu đầu vào/đầu ra và kiểm tra giới hạn kiểu dữ liệu long long."],
+          solutionCode: getDefaultCppTemplate(`BAI${newId}`),
+          isGenerated: true
+        };
+        appState.generatedProblems.unshift(newProb);
+        saveAppState();
+        populateIDEProblemDropdown();
+        document.getElementById("admin-raw-problem").value = "";
+        showToast(`Đã đóng gói bài [${newId}] vào Ngân hàng bài tập!`, "success");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Đóng gói & Thêm vào Kho bài";
+      }
+    }
+
     function renderHandbookTraps() {
       const grid = document.getElementById("handbook-traps-grid");
       grid.innerHTML = EXAM_TRAPS_DATA.map(t => `
@@ -4474,6 +4955,32 @@ Hãy trả lời ngắn gọn, súc tích, đúng trọng tâm bằng tiếng Vi
         .replace(/"/g, "&quot;");
     }
 
+    function getAllProblems() {
+      return [...appState.generatedProblems, ...INITIAL_PROBLEMS, ...EXTRA_CURATED_PROBLEMS];
+    }
+
+    function getProblemById(id) {
+      return getAllProblems().find(p => p.id === id) || INITIAL_PROBLEMS[0];
+    }
+
+    function applySavedTheme() {
+      const htmlEl = document.documentElement;
+      if (appState.theme === "dark") {
+        htmlEl.classList.add("dark");
+      } else {
+        htmlEl.classList.remove("dark");
+      }
+      if (monacoEditorInstance && typeof monaco !== "undefined") {
+        monaco.editor.setTheme(appState.theme === "dark" ? "vs-dark" : "vs");
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === "dark" ? "light" : "dark";
+      applySavedTheme();
+      saveAppState();
+    }
+
     /* ============================================================================
        11. BOOTSTRAP APPLICATION ON LOAD
        ============================================================================ */
@@ -4481,6 +4988,7 @@ Hãy trả lời ngắn gọn, súc tích, đúng trọng tâm bằng tiếng Vi
       loadAppState();
       applySavedTheme();
       updateDashboardStats();
+      updateAIStatusIndicator();
       renderDashboardTopics();
       initProblemFilters();
       populateIDEProblemDropdown();
